@@ -1,0 +1,132 @@
+{
+  "deduplication_info": {
+    "original_rows": 119390,
+    "deduplicated_rows": 87396,
+    "removed_exact_duplicates": 31994
+  },
+  "methodological_note": "Sensitivity comparison only; exact duplicates are retained in the primary dataset because no unique reservation ID exists to distinguish group/repeated bookings from technical duplicates. Exact duplicates may violate observation independence assumptions and inflate sample size / test statistics.",
+  "full_dataset": {
+    "sample_size": 119390,
+    "overall_cancellation": {
+      "successes": 44224,
+      "trials": 119390,
+      "proportion": 0.37041628277075134,
+      "confidence_level": 0.95,
+      "ci_lower": 0.36768121634513284,
+      "ci_upper": 0.37315968782602593,
+      "available": true,
+      "warning": null
+    },
+    "by_hotel": [
+      {
+        "group": "City Hotel",
+        "successes": 33102,
+        "trials": 79330,
+        "proportion": 0.41726963317786464,
+        "confidence_level": 0.95,
+        "ci_lower": 0.4138423180065627,
+        "ci_upper": 0.42070496019610404,
+        "available": true,
+        "warning": null
+      },
+      {
+        "group": "Resort Hotel",
+        "successes": 11122,
+        "trials": 40060,
+        "proportion": 0.27763354967548676,
+        "confidence_level": 0.95,
+        "ci_lower": 0.273269647900924,
+        "ci_upper": 0.2820400939691351,
+        "available": true,
+        "warning": null
+      }
+    ],
+    "chi_square_hotel": {
+      "method": "pearson_chi2",
+      "chi2_statistic": 2225.523625474075,
+      "p_value": 0.0,
+      "cramers_v": 0.13653126949161254,
+      "decision": "reject H0"
+    },
+    "chi_square_customer_type": {
+      "method": "pearson_chi2",
+      "chi2_statistic": 2222.50416048372,
+      "p_value": 0.0,
+      "cramers_v": 0.1364386190905123,
+      "decision": "reject H0"
+    },
+    "mann_whitney_lead_time": {
+      "method": "asymptotic",
+      "u_statistic": 2291186266.5,
+      "p_value": 0.0,
+      "effect_size": 0.3785132096844175,
+      "canceled_median": 113.0,
+      "canceled_iqr": 166.0,
+      "not_canceled_median": 45.0,
+      "not_canceled_iqr": 115.0,
+      "decision": "reject H0"
+    }
+  },
+  "deduplicated_temporary": {
+    "sample_size": 87396,
+    "overall_cancellation": {
+      "successes": 24025,
+      "trials": 87396,
+      "proportion": 0.27489816467572886,
+      "confidence_level": 0.95,
+      "ci_lower": 0.27194813411991436,
+      "ci_upper": 0.2778679828974344,
+      "available": true,
+      "warning": null
+    },
+    "by_hotel": [
+      {
+        "group": "City Hotel",
+        "successes": 16049,
+        "trials": 53428,
+        "proportion": 0.3003855656210227,
+        "confidence_level": 0.95,
+        "ci_lower": 0.29651286892996503,
+        "ci_upper": 0.30428696469660416,
+        "available": true,
+        "warning": null
+      },
+      {
+        "group": "Resort Hotel",
+        "successes": 7976,
+        "trials": 33968,
+        "proportion": 0.23480923221855865,
+        "confidence_level": 0.95,
+        "ci_lower": 0.23033166887524154,
+        "ci_upper": 0.23934676990358433,
+        "available": true,
+        "warning": null
+      }
+    ],
+    "chi_square_hotel": {
+      "method": "pearson_chi2",
+      "chi2_statistic": 447.9925105789132,
+      "p_value": 1.9724362390484906e-99,
+      "cramers_v": 0.07159613838830403,
+      "decision": "reject H0"
+    },
+    "chi_square_customer_type": {
+      "method": "pearson_chi2",
+      "chi2_statistic": 1411.2014789707532,
+      "p_value": 1.0927842051492652e-305,
+      "cramers_v": 0.12707166880862106,
+      "decision": "reject H0"
+    },
+    "mann_whitney_lead_time": {
+      "method": "asymptotic",
+      "u_statistic": 984016409.0,
+      "p_value": 0.0,
+      "effect_size": 0.2926423476069133,
+      "canceled_median": 80.0,
+      "canceled_iqr": 126.0,
+      "not_canceled_median": 38.0,
+      "not_canceled_iqr": 103.0,
+      "decision": "reject H0"
+    }
+  }
+}

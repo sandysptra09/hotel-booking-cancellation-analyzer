@@ -1,0 +1,20 @@
+"""Aggregated API v1 router."""
+
+from fastapi import APIRouter
+
+from app.api.v1 import (
+    dataset,
+    distributions,
+    hypothesis,
+    overview,
+    probability,
+    sensitivity,
+)
+
+router = APIRouter()
+router.include_router(overview.router, tags=["overview"])
+router.include_router(probability.router, tags=["probability"])
+router.include_router(hypothesis.router, tags=["hypothesis"])
+router.include_router(distributions.router, tags=["distributions"])
+router.include_router(dataset.router, tags=["dataset"])
+router.include_router(sensitivity.router, tags=["sensitivity"])

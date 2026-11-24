@@ -1,0 +1,164 @@
+"use client";
+
+import React, { useState } from "react";
+import { Clock } from "lucide-react";
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
+import { KpiCard } from "@/components/shared/page-header";
+import { EmptyState, ErrorState, LoadingState } from "@/components/shared/states";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { useSharedFilters } from "@/contexts/filter-context";
+import { useLeadTimeDistributionQuery } from "@/features/lead-time/hooks/use-lead-time-queries";
+import { formatDecimal, formatInt } from "@/lib/utils/format";
+
+export function LeadTimeDistributionPanel() {
+  const { filters, resetFilters } = useSharedFilters();
+  const [bins, setBins] = useState<number>(20);
+  const distQuery = useLeadTimeDistributionQuery(filters, bins);
+
+  if (distQuery.isLoading) {
+    return <LoadingState label="Memuat distribusi lead_time..." />;
+  }
+
+  if (distQuery.isError) {
+    return <ErrorState error={distQuery.error} onRetry={() => distQuery.refetch()} />;
+  }
+
+  if (!distQuery.data || distQuery.data.sample_size === 0) {
+    return <EmptyState onReset={resetFilters} />;
+  }
+
+  const numSummary = distQuery.data.data.numeric_summary as
+    | Record<string, number | boolean | null>
+    | undefined;
+  const histBins = distQuery.data.data.bins ?? [];
+
+  return (
+    <div className="space-y-4">
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <KpiCard
+          title="Mean lead_time"
+          value={`${formatDecimal(numSummary?.mean as number, 2)} hari`}
+          subtitle={`SD (ddof=1): ${formatDecimal(numSummary?.std as number, 2)} hari`}
+          icon={<Clock className="h-4 w-4 text-primary" aria-hidden="true" />}
+        />
+        <KpiCard
+          title="Median lead_time"
+          value={`${formatDecimal(numSummary?.median as number, 1)} hari`}
+          subtitle={`IQR: ${formatDecimal(numSummary?.iqr as number, 1)} hari`}
+        />
+        <KpiCard
+          title="Kuartil (Q1 – Q3)"
+          value={`${formatDecimal(numSummary?.q1 as number, 1)} – ${formatDecimal(numSummary?.q3 as number, 1)}`}
+          subtitle="Persentil ke-25 hingga ke-75 (hari)"
+        />
+        <KpiCard
+          title="Rentang (Min – Maks)"
+          value={`${formatInt(numSummary?.min as number)} – ${formatInt(numSummary?.max as number)} hari`}
+          subtitle={`n = ${formatInt(distQuery.data.sample_size)} observasi`}
+        />
+      </div>
+
+      <Card>
+        <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <CardTitle className="text-base">
+              Histogram Distribusi lead_time (hari)
+            </CardTitle>
+            <CardDescription>
+              Sebaran frekuensi waktu tunggu pemesanan hingga tanggal kedatangan (n ={" "}
+              {formatInt(distQuery.data.sample_size)}).
+            </CardDescription>
+          </div>
+          <div className="flex items-center gap-2">
+            <span id="bins-select-label" className="text-xs font-medium whitespace-nowrap">
+              Jumlah Bin:
+            </span>
+            <Select
+              value={String(bins)}
+              onValueChange={(v) => setBins(Number(v))}
+            >
+              <SelectTrigger
+                id="bins-select"
+                aria-labelledby="bins-select-label"
+                className="h-8 w-20 text-xs"
+              >
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="10">10</SelectItem>
+                <SelectItem value="20">20</SelectItem>
+                <SelectItem value="30">30</SelectItem>
+                <SelectItem value="50">50</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <div
+            className="h-72 w-full"
+            role="img"
+            aria-label="Histogram distribusi lead_time"
+          >
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart
+                data={histBins.map((b) => ({
+                  range: `${Math.round(b.bin_start)}–${Math.round(b.bin_end)}`,
+                  count: b.count,
+                }))}
+                margin={{ top: 10, right: 20, left: 10, bottom: 25 }}
+              >
+                <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
+                <XAxis
+                  dataKey="range"
+                  tick={{ fontSize: 10 }}
+                  interval="preserveStartEnd"
+                  label={{
+                    value: "Rentang lead_time (hari)",
+                    position: "insideBottom",
+                    offset: -15,
+                    style: { fontSize: 11 },
+                  }}
+                />
+                <YAxis
+                  tick={{ fontSize: 11 }}
+                  tickFormatter={(v: number) => formatInt(v)}
+                  label={{
+                    value: "Frekuensi",
+                    angle: -90,
+                    position: "insideLeft",
+                    style: { fontSize: 11 },
+                  }}
+                />
+                <Tooltip
+                  formatter={(val) => [formatInt(Number(val)), "Jumlah Reservasi"]}
+                />
+                <Bar dataKey="count" fill="#2563eb" radius={[3, 3, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
