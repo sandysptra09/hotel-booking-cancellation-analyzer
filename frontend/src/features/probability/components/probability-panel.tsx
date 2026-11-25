@@ -12,6 +12,7 @@ import {
   YAxis,
 } from "recharts";
 import { KpiCard, MethodologyNote, PageHeader } from "@/components/shared/page-header";
+import { PlainSummaryBox } from "@/components/shared/plain-summary-box";
 import {
   EmptyState,
   ErrorState,
@@ -42,8 +43,9 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { useSharedFilters } from "@/contexts/filter-context";
+import { useChiSquareQuery } from "@/features/hypothesis/hooks/use-hypothesis-queries";
 import { useProbabilityQuery } from "@/features/probability/hooks/use-probability-query";
-import { formatInt, formatPercent } from "@/lib/utils/format";
+import { formatDecimal, formatInt, formatPercent } from "@/lib/utils/format";
 
 const GROUP_OPTIONS = [
   { value: "hotel", label: "Jenis Hotel (hotel)", exploratory: false },
@@ -62,8 +64,49 @@ export function ProbabilityPanel() {
     groupBy,
     confidenceLevel
   );
+  const chiQuery = useChiSquareQuery(groupBy, filters);
+  const chi = chiQuery.data?.data;
 
   const selectedOption = GROUP_OPTIONS.find((o) => o.value === groupBy);
+
+  let summaryVerdict = "";
+  let summaryVerdictType: "signifikan" | "tidak-signifikan" | "eksploratori" = "signifikan";
+  let summaryExplanation = "";
+  let summaryTechnical: React.ReactNode = null;
+
+  if (selectedOption?.exploratory) {
+    summaryVerdict = `Perbedaan peluang pembatalan menurut ${selectedOption.label.split(" ")[0]} belum diuji sebagai hipotesis konfirmatori.`;
+    summaryVerdictType = "eksploratori";
+    summaryExplanation = `Analisis ini bersifat eksploratori. Angka probabilitas bersyarat memperlihatkan kecenderungan empiris historis, bukan hubungan kausal.`;
+    if (chi) {
+      summaryTechnical = (
+        <>
+          <p>Variabel: <code>{groupBy}</code> | Status: Eksploratori</p>
+          <p>Chi-Square p-value: {chi.p_value_display} | Cramér&apos;s V: {formatDecimal(chi.cramers_v, 4)}</p>
+          <p>Catatan: Pengujian ad-hoc rentan terhadap inflasi tingkat kesalahan Tipe I.</p>
+        </>
+      );
+    }
+  } else if (chi) {
+    const isSig = chi.decision === "reject H0";
+    if (isSig) {
+      summaryVerdict = `Peluang pembatalan berbeda nyata antar kategori ${groupBy === "hotel" ? "jenis hotel" : "tipe pelanggan"} (${chi.p_value_display}).`;
+      summaryVerdictType = "signifikan";
+      summaryExplanation = `Perbedaan probabilitas antar kelompok terbukti signifikan secara statistik (α = 0,05) dan tidak terjadi semata-mata karena kebetulan.`;
+    } else {
+      summaryVerdict = `Tidak ditemukan perbedaan nyata peluang pembatalan antar kategori ${groupBy === "hotel" ? "jenis hotel" : "tipe pelanggan"} (${chi.p_value_display}).`;
+      summaryVerdictType = "tidak-signifikan";
+      summaryExplanation = `Perbedaan yang tampak belum mencapai ambang batas signifikansi statistik pada α = 0,05.`;
+    }
+    summaryTechnical = (
+      <>
+        <p>Uji asosiasi: Chi-Square Independence Test | α = 0,05</p>
+        <p>p-value: {chi.p_value_display} | χ² = {formatDecimal(chi.chi2_statistic, 2)} (df = {chi.degrees_of_freedom})</p>
+        <p>Effect size (Cramér&apos;s V): {formatDecimal(chi.cramers_v, 4)}</p>
+        <p>Metode estimasi interval: Wilson Score Confidence Interval</p>
+      </>
+    );
+  }
 
   return (
     <div className="space-y-6">
@@ -75,6 +118,15 @@ export function ProbabilityPanel() {
       />
 
       <IsCanceledIgnoredNotice isCanceledValue={filters.is_canceled} />
+
+      {summaryVerdict && (
+        <PlainSummaryBox
+          verdict={summaryVerdict}
+          verdictType={summaryVerdictType}
+          explanation={summaryExplanation}
+          technicalDetails={summaryTechnical}
+        />
+      )}
 
       <Card>
         <CardContent className="p-4 flex flex-wrap items-end gap-4">

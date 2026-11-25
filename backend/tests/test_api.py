@@ -172,3 +172,39 @@ def test_500_error_does_not_leak_stack_trace(tmp_path) -> None:
     assert body["error"] == "internal_server_error"
     assert "Traceback" not in res.text
     assert str(tmp_path) not in res.text
+
+
+def test_insights_endpoint(client: TestClient) -> None:
+    res = client.get("/api/v1/insights")
+    assert res.status_code == 200
+    body = res.json()
+    assert body["sample_size"] == 40
+    assert "insights" in body["data"]
+    assert len(body["data"]["insights"]) > 0
+    first = body["data"]["insights"][0]
+    assert "title" in first
+    assert "value" in first
+    assert "summary" in first
+    assert "detail_href" in first
+
+
+def test_risk_calculator_endpoint(client: TestClient) -> None:
+    # Valid calculation
+    res = client.post(
+        "/api/v1/risk",
+        json={"hotel": "City Hotel", "lead_time": 100, "deposit_type": "No Deposit"},
+    )
+    assert res.status_code == 200
+    data = res.json()["data"]
+    assert "proportion" in data
+    assert data["risk_level"] in ("rendah", "sedang", "tinggi")
+    assert "wilson_ci" in data
+    assert data["wilson_ci"]["available"] is True
+
+    # Invalid category returns 400
+    bad_res = client.post(
+        "/api/v1/risk",
+        json={"hotel": "Invalid Hotel", "lead_time": 50},
+    )
+    assert bad_res.status_code == 400
+
