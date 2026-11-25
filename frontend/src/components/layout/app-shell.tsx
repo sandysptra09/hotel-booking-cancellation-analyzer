@@ -4,10 +4,13 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  BarChart2,
+  Calculator,
   Clock,
   Database,
   FlaskConical,
   LayoutDashboard,
+  Lightbulb,
   Menu,
   Percent,
 } from "lucide-react";
@@ -23,10 +26,13 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { useUIMode } from "@/contexts/ui-mode-context";
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
   { href: "/", label: "Ringkasan Dashboard", icon: LayoutDashboard },
+  { href: "/insight", label: "Insight Utama", icon: Lightbulb },
+  { href: "/kalkulator-risiko", label: "Kalkulator Risiko", icon: Calculator },
   { href: "/probabilitas", label: "Analisis Probabilitas", icon: Percent },
   { href: "/uji-hipotesis", label: "Uji Hipotesis", icon: FlaskConical },
   { href: "/analisis-lead-time", label: "Analisis Lead Time", icon: Clock },
@@ -38,28 +44,62 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
 
   return (
     <nav aria-label="Navigasi utama" className="space-y-1">
-      {NAV_ITEMS.map((item) => {
+      {NAV_ITEMS.map((item, idx) => {
         const Icon = item.icon;
         const active = pathname === item.href;
+        // Separator antara Dashboard dan Insight, serta antara Kalkulator dan Probabilitas
+        const addSeparator = idx === 3;
         return (
-          <Link
-            key={item.href}
-            href={item.href}
-            onClick={onNavigate}
-            aria-current={active ? "page" : undefined}
-            className={cn(
-              "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-              active
-                ? "bg-primary text-primary-foreground"
-                : "text-muted-foreground hover:bg-muted hover:text-foreground"
-            )}
-          >
-            <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>{item.label}</span>
-          </Link>
+          <React.Fragment key={item.href}>
+            {addSeparator && <Separator className="my-2" />}
+            <Link
+              href={item.href}
+              onClick={onNavigate}
+              aria-current={active ? "page" : undefined}
+              className={cn(
+                "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                active
+                  ? "bg-primary text-primary-foreground"
+                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
+              )}
+            >
+              <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{item.label}</span>
+            </Link>
+          </React.Fragment>
         );
       })}
     </nav>
+  );
+}
+
+function ModeToggle() {
+  const { mode, toggleMode } = useUIMode();
+  const isSimple = mode === "simple";
+
+  return (
+    <button
+      onClick={toggleMode}
+      aria-label={`Mode saat ini: ${isSimple ? "Sederhana" : "Statistik"}. Klik untuk beralih.`}
+      className="flex items-center gap-1 rounded-full border bg-muted px-1 py-0.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      <span
+        className={cn(
+          "rounded-full px-2 py-0.5 transition-colors",
+          isSimple ? "bg-primary text-primary-foreground" : "text-muted-foreground"
+        )}
+      >
+        Sederhana
+      </span>
+      <span
+        className={cn(
+          "rounded-full px-2 py-0.5 transition-colors",
+          !isSimple ? "bg-primary text-primary-foreground" : "text-muted-foreground"
+        )}
+      >
+        Statistik
+      </span>
+    </button>
   );
 }
 
@@ -122,12 +162,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               Cancellation Analyzer
             </span>
             <span className="hidden md:inline text-xs text-muted-foreground">
-              Analisis Pola Pembatalan Reservasi Hotel (α = 0,05 | Confidence Level 95%)
+              Analisis Pola Pembatalan Reservasi Hotel (α = 0,05)
             </span>
           </div>
-          <Badge variant="outline" className="text-xs">
-            Target: is_canceled (0 / 1)
-          </Badge>
+          <div className="flex items-center gap-2">
+            <ModeToggle />
+            <Badge variant="outline" className="text-xs hidden sm:flex">
+              <BarChart2 className="h-3 w-3 mr-1" />
+              is_canceled
+            </Badge>
+          </div>
         </header>
 
         <main className="flex-1 p-4 md:p-6 space-y-6 max-w-7xl w-full mx-auto">

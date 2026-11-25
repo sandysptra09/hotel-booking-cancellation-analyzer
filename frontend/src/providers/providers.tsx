@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { FilterProvider } from "@/contexts/filter-context";
+import { UIModeProvider } from "@/contexts/ui-mode-context";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   const [queryClient] = useState(
@@ -20,7 +21,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <FilterProvider>{children}</FilterProvider>
+      <UIModeProvider>
+        <FilterProvider>{children}</FilterProvider>
+      </UIModeProvider>
     </QueryClientProvider>
   );
 }

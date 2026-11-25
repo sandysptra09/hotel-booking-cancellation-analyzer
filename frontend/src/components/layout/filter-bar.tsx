@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
-import { Filter, RotateCcw } from "lucide-react";
+import { ChevronDown, ChevronUp, Filter, RotateCcw } from "lucide-react";
 import { useSharedFilters } from "@/contexts/filter-context";
+import { useUIMode } from "@/contexts/ui-mode-context";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -41,6 +42,9 @@ export function FilterBar() {
     resetFilters,
   } = useSharedFilters();
 
+  const { isSimple } = useUIMode();
+  const [expanded, setExpanded] = useState(false);
+
   const [leadMinInput, setLeadMinInput] = useState<string>(
     filters.lead_time_min !== undefined ? String(filters.lead_time_min) : ""
   );
@@ -65,8 +69,224 @@ export function FilterBar() {
     setLeadMinInput("");
     setLeadMaxInput("");
     resetFilters();
+    setExpanded(false);
   };
 
+  // Mode Sederhana: hanya tampilkan dropdown hotel + tombol filter lanjutan
+  if (isSimple) {
+    return (
+      <Card className="bg-card/80">
+        <CardContent className="p-4">
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="flex items-center gap-2 shrink-0">
+              <Filter className="h-4 w-4 text-primary" aria-hidden="true" />
+              <span className="text-sm font-semibold">Filter</span>
+              {activeFilterCount > 0 && (
+                <Badge variant="secondary" className="text-xs">
+                  {activeFilterCount} aktif
+                </Badge>
+              )}
+            </div>
+
+            {/* Hotel dropdown — selalu tampil di mode sederhana */}
+            <div className="min-w-[180px]">
+              <Select
+                value={filters.hotel ?? ALL_VALUE}
+                onValueChange={(val) =>
+                  updateFilter("hotel", !val || val === ALL_VALUE ? undefined : val)
+                }
+              >
+                <SelectTrigger aria-label="Pilih jenis hotel" className="h-9 text-xs">
+                  <SelectValue placeholder="Semua hotel" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value={ALL_VALUE}>Semua hotel</SelectItem>
+                  <SelectItem value="City Hotel">City Hotel</SelectItem>
+                  <SelectItem value="Resort Hotel">Resort Hotel</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            {/* Tombol Filter Lanjutan */}
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setExpanded((p) => !p)}
+              className="h-9 gap-1.5 text-xs"
+              aria-expanded={expanded}
+            >
+              {expanded ? (
+                <ChevronUp className="h-3.5 w-3.5" />
+              ) : (
+                <ChevronDown className="h-3.5 w-3.5" />
+              )}
+              Filter lanjutan
+            </Button>
+
+            {activeFilterCount > 0 && (
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={handleReset}
+                className="h-9 gap-1.5 text-xs"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+                Atur ulang
+              </Button>
+            )}
+          </div>
+
+          {/* Panel filter lanjutan (dilipat) */}
+          {expanded && (
+            <div className="mt-4 pt-4 border-t grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+              <div className="space-y-1">
+                <span className="block text-xs font-medium">Status Pembatalan</span>
+                <Select
+                  value={
+                    filters.is_canceled !== undefined
+                      ? String(filters.is_canceled)
+                      : ALL_VALUE
+                  }
+                  onValueChange={(val) =>
+                    updateFilter(
+                      "is_canceled",
+                      val === ALL_VALUE ? undefined : (Number(val) as 0 | 1)
+                    )
+                  }
+                >
+                  <SelectTrigger className="h-9 text-xs">
+                    <SelectValue placeholder="Semua Status" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value={ALL_VALUE}>Semua Status</SelectItem>
+                    <SelectItem value="1">Dibatalkan</SelectItem>
+                    <SelectItem value="0">Tidak Dibatalkan</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div className="space-y-1">
+                <span className="block text-xs font-medium">Tipe Pelanggan</span>
+                <Select
+                  value={filters.customer_type ?? ALL_VALUE}
+                  onValueChange={(val) =>
+                    updateFilter(
+                      "customer_type",
+                      !val || val === ALL_VALUE ? undefined : val
+                    )
+                  }
+                >
+                  <SelectTrigger className="h-9 text-xs">
+                    <SelectValue placeholder="Semua Tipe" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value={ALL_VALUE}>Semua Tipe</SelectItem>
+                    {CUSTOMER_TYPES.map((ct) => (
+                      <SelectItem key={ct} value={ct}>
+                        {ct}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div className="space-y-1">
+                <span className="block text-xs font-medium">Tipe Deposit</span>
+                <Select
+                  value={filters.deposit_type ?? ALL_VALUE}
+                  onValueChange={(val) =>
+                    updateFilter(
+                      "deposit_type",
+                      !val || val === ALL_VALUE ? undefined : val
+                    )
+                  }
+                >
+                  <SelectTrigger className="h-9 text-xs">
+                    <SelectValue placeholder="Semua Deposit" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value={ALL_VALUE}>Semua Deposit</SelectItem>
+                    {DEPOSIT_TYPES.map((dt) => (
+                      <SelectItem key={dt} value={dt}>
+                        {dt}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div className="space-y-1">
+                <span className="block text-xs font-medium">Segmen Pasar</span>
+                <Select
+                  value={filters.market_segment ?? ALL_VALUE}
+                  onValueChange={(val) =>
+                    updateFilter(
+                      "market_segment",
+                      !val || val === ALL_VALUE ? undefined : val
+                    )
+                  }
+                >
+                  <SelectTrigger className="h-9 text-xs">
+                    <SelectValue placeholder="Semua Segmen" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value={ALL_VALUE}>Semua Segmen</SelectItem>
+                    {MARKET_SEGMENTS.map((ms) => (
+                      <SelectItem key={ms} value={ms}>
+                        {ms}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div className="space-y-1">
+                <span className="block text-xs font-medium">Rentang Lead Time (hari)</span>
+                <div className="flex items-center gap-1.5">
+                  <Label htmlFor="filter-lead-min-s" className="sr-only">
+                    lead_time minimum
+                  </Label>
+                  <Input
+                    id="filter-lead-min-s"
+                    type="number"
+                    min={0}
+                    placeholder="Min"
+                    value={leadMinInput}
+                    onChange={(e) => setLeadMinInput(e.target.value)}
+                    onBlur={handleApplyLeadTime}
+                    onKeyDown={(e) => e.key === "Enter" && handleApplyLeadTime()}
+                    className="h-9 text-xs"
+                  />
+                  <Label htmlFor="filter-lead-max-s" className="sr-only">
+                    lead_time maksimum
+                  </Label>
+                  <Input
+                    id="filter-lead-max-s"
+                    type="number"
+                    min={0}
+                    placeholder="Maks"
+                    value={leadMaxInput}
+                    onChange={(e) => setLeadMaxInput(e.target.value)}
+                    onBlur={handleApplyLeadTime}
+                    onKeyDown={(e) => e.key === "Enter" && handleApplyLeadTime()}
+                    className="h-9 text-xs"
+                  />
+                </div>
+              </div>
+            </div>
+          )}
+
+          {validationError && (
+            <p className="text-xs font-medium text-destructive mt-3" role="alert">
+              Validasi filter: {validationError}
+            </p>
+          )}
+        </CardContent>
+      </Card>
+    );
+  }
+
+  // Mode Statistik: tampilan filter lengkap (sama seperti sebelumnya)
   return (
     <Card className="bg-card/80">
       <CardContent className="p-4 space-y-3">
