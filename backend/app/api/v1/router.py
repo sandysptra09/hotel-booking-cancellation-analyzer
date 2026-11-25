@@ -9,6 +9,7 @@ from app.api.v1 import (
     insights,
     overview,
     probability,
+    risk,
     sensitivity,
 )
 
@@ -20,3 +21,4 @@ router.include_router(distributions.router, tags=["distributions"])
 router.include_router(dataset.router, tags=["dataset"])
 router.include_router(sensitivity.router, tags=["sensitivity"])
 router.include_router(insights.router, tags=["insights"])
+router.include_router(risk.router, tags=["risk"])
