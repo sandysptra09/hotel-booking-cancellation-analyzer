@@ -234,3 +234,13 @@ Struktur konseptual respons `GET /api/v1/sensitivity/duplicates` (nilai ilustrat
 
 ## 6. Dokumentasi API
 Gunakan OpenAPI/Swagger UI yang dihasilkan FastAPI. Dokumentasikan makna parameter, nilai yang diizinkan, perilaku data yang hilang (*missing-data*), dan catatan kehati-hatian statistik (*statistical caveats*).
+
+## 7. Ekspor Laporan (Excel/PDF)
+`GET /export/{report}?format=xlsx|pdf` mengembalikan file unduhan (`Content-Disposition: attachment`), bukan JSON. Nilai `report`: `ringkasan`, `insight`, `probabilitas`, `uji-hipotesis`, `analisis-lead-time`, `kalkulator-risiko`, `eksplorasi-dataset`.
+
+- Laporan dibangun dengan memanggil fungsi endpoint yang sama dengan dashboard, jadi angkanya identik dengan tampilan layar. Modul `app/reports/` hanya menyusun, memberi label, dan memformat hasil.
+- Filter bersama diterima seperti endpoint lain. Laporan yang membandingkan dua kelas outcome (`probabilitas`, `uji-hipotesis`, uji Mann-Whitney pada `analisis-lead-time`) mengabaikan `is_canceled` dan mencatatnya di bagian catatan metodologi.
+- Parameter tambahan: `confidence_level` (0,8–0,999; default 0,95) untuk `probabilitas`; `lead_time` (0–1500, wajib) untuk `kalkulator-risiko`, yang memakai `hotel`, `deposit_type`, dan `market_segment` sebagai profil reservasi.
+- Struktur laporan: judul, tujuan, waktu pembuatan, `n`, filter, temuan utama, bagian bernomor (fakta, grafik batang, tabel), lalu catatan metodologi. Excel: sheet `Ringkasan` ditambah satu sheet per tabel; `eksplorasi-dataset` menambah sheet `Data` berisi semua baris terfilter tanpa kolom leakage.
+- Error: `400` untuk parameter tidak valid, `422` jika tidak ada baris yang cocok dengan filter atau statistik tidak dapat dihitung.
+- Durasi: laporan yang memuat uji chi-square `market_segment` (fallback Monte Carlo) butuh sekitar 50–65 detik; ekspor Excel seluruh 119.390 baris butuh sekitar 1,5 menit (openpyxl dengan `lxml`; waktu tergantung mesin).
