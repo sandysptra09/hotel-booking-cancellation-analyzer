@@ -4,6 +4,7 @@ from fastapi import APIRouter
 
 from app.api.v1 import (
     dataset,
+    export,
     distributions,
     hypothesis,
     insights,
@@ -22,3 +23,4 @@ router.include_router(dataset.router, tags=["dataset"])
 router.include_router(sensitivity.router, tags=["sensitivity"])
 router.include_router(insights.router, tags=["insights"])
 router.include_router(risk.router, tags=["risk"])
+router.include_router(export.router, tags=["export"])

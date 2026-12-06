@@ -47,6 +47,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         allow_credentials=True,
         allow_methods=["GET", "POST"],
         allow_headers=["*"],
+        expose_headers=["Content-Disposition"],  # lets the browser read export file names
     )
 
     @app.exception_handler(HTTPException)
