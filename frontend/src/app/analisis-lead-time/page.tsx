@@ -2,6 +2,7 @@
 
 import React from "react";
 import { PlainSummaryBox } from "@/components/shared/plain-summary-box";
+import { ExportButtons } from "@/components/shared/export-buttons";
 import { PageHeader } from "@/components/shared/page-header";
 import { IsCanceledIgnoredNotice } from "@/components/shared/states";
 import { useSharedFilters } from "@/contexts/filter-context";
@@ -62,6 +63,7 @@ export default function LeadTimeAnalysisPage() {
         description="Eksplorasi distribusi waktu tunggu pemesanan (lead_time dalam hari) dan perbandingan non-parametrik antara reservasi yang dibatalkan dan tidak dibatalkan."
         sampleSize={distQuery.data?.sample_size}
         excludedMissingCount={distQuery.data?.excluded_missing_count}
+        actions={<ExportButtons report="analisis-lead-time" filters={filters} />}
       />
 
       <IsCanceledIgnoredNotice isCanceledValue={filters.is_canceled} />

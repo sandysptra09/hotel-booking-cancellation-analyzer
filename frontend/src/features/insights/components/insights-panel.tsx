@@ -14,6 +14,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { ExportButtons } from "@/components/shared/export-buttons";
 import { PageHeader } from "@/components/shared/page-header";
 import { useInsightsQuery } from "@/features/insights/hooks/use-insights-query";
 
@@ -38,6 +39,7 @@ export function InsightsPanel() {
         title="Insight Utama"
         description="Temuan penting dari data historis reservasi hotel dalam bahasa yang mudah dipahami. Semua angka dihitung langsung dari dataset oleh backend."
         sampleSize={data.sample_size}
+        actions={<ExportButtons report="insight" />}
       />
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">

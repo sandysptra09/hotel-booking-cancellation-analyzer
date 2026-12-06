@@ -9,11 +9,13 @@ export function PageHeader({
   description,
   sampleSize,
   excludedMissingCount,
+  actions,
 }: {
   title: string;
   description: string;
   sampleSize?: number;
   excludedMissingCount?: number;
+  actions?: React.ReactNode;
 }) {
   return (
     <div className="flex flex-col gap-2 md:flex-row md:items-start md:justify-between">
@@ -21,6 +23,8 @@ export function PageHeader({
         <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
         <p className="text-sm text-muted-foreground max-w-3xl">{description}</p>
       </div>
+      <div className="flex flex-col items-start gap-2 shrink-0 md:items-end">
+      {actions}
       {sampleSize !== undefined && (
         <div className="flex flex-wrap items-center gap-2 shrink-0">
           <Badge variant="secondary" className="text-xs font-medium">
@@ -33,6 +37,7 @@ export function PageHeader({
           )}
         </div>
       )}
+      </div>
     </div>
   );
 }

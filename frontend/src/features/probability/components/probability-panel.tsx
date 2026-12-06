@@ -11,6 +11,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { ExportButtons } from "@/components/shared/export-buttons";
 import { KpiCard, MethodologyNote, PageHeader } from "@/components/shared/page-header";
 import { PlainSummaryBox } from "@/components/shared/plain-summary-box";
 import {
@@ -115,6 +116,14 @@ export function ProbabilityPanel() {
         description="Estimasi probabilitas pembatalan empiris keseluruhan P(C) dan probabilitas bersyarat P(C | G) beserta Wilson Confidence Interval."
         sampleSize={data?.sample_size}
         excludedMissingCount={data?.excluded_missing_count}
+        actions={
+          <ExportButtons
+            report="probabilitas"
+            filters={filters}
+            extra={{ confidence_level: confidenceLevel }}
+            slow
+          />
+        }
       />
 
       <IsCanceledIgnoredNotice isCanceledValue={filters.is_canceled} />

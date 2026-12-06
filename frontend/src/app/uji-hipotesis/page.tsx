@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { FlaskConical, Layers } from "lucide-react";
 import { PlainSummaryBox } from "@/components/shared/plain-summary-box";
+import { ExportButtons } from "@/components/shared/export-buttons";
 import { PageHeader } from "@/components/shared/page-header";
 import { IsCanceledIgnoredNotice } from "@/components/shared/states";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -81,6 +82,7 @@ export default function HypothesisTestingPage() {
         description="Pengujian independensi kategorikal (Chi-Square & Cramér's V) serta perbandingan sensitivitas terhadap duplikasi baris persis."
         sampleSize={chiQuery.data?.sample_size}
         excludedMissingCount={chiQuery.data?.excluded_missing_count}
+        actions={<ExportButtons report="uji-hipotesis" filters={filters} slow />}
       />
 
       <IsCanceledIgnoredNotice isCanceledValue={filters.is_canceled} />

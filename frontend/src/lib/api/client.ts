@@ -40,7 +40,7 @@ export class ApiClientError extends Error {
   }
 }
 
-function buildQueryParams(
+export function buildQueryParams(
   filters: SharedFilters | undefined,
   extra: Record<string, string | number | undefined>,
   includeIsCanceled: boolean

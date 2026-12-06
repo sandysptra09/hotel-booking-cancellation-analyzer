@@ -2,6 +2,7 @@
 
 import React from "react";
 import { Database, ShieldAlert } from "lucide-react";
+import { ExportButtons } from "@/components/shared/export-buttons";
 import { MethodologyNote, PageHeader } from "@/components/shared/page-header";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useSharedFilters } from "@/contexts/filter-context";
@@ -21,6 +22,7 @@ export default function DatasetExplorerPage() {
         title="Eksplorasi Dataset & Metadata"
         description="Inspeksi baris data terpaginasi sesuai filter aktif serta ringkasan skema, missing values, duplikasi, dan kolom outcome leakage."
         sampleSize={pageQuery.data?.sample_size}
+        actions={<ExportButtons report="eksplorasi-dataset" filters={filters} slow />}
       />
 
       <Tabs defaultValue="preview" className="space-y-4">

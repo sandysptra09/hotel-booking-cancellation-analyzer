@@ -19,6 +19,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { ExportButtons } from "@/components/shared/export-buttons";
 import { MethodologyNote, PageHeader } from "@/components/shared/page-header";
 import { EmptyState, ErrorState, LoadingState } from "@/components/shared/states";
 import { Badge } from "@/components/ui/badge";
@@ -155,6 +156,7 @@ export function OverviewPanel() {
             : "Gambaran umum jumlah reservasi, proporsi pembatalan (is_canceled), distribusi jenis hotel, dan indikator kualitas data berdasarkan filter aktif."
         }
         sampleSize={isSimple ? undefined : data.sample_size}
+        actions={<ExportButtons report="ringkasan" filters={filters} />}
       />
 
       {/* === MODE SEDERHANA === */}

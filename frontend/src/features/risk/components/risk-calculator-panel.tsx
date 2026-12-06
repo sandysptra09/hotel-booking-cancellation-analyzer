@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { Calculator, Info } from "lucide-react";
+import { ExportButtons } from "@/components/shared/export-buttons";
 import { PageHeader } from "@/components/shared/page-header";
 import { ErrorState } from "@/components/shared/states";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -91,12 +92,26 @@ export function RiskCalculatorPanel() {
   };
 
   const riskData = result?.data;
+  // Export the profile that produced the visible result, not unsaved form edits.
+  const submitted = mutation.variables;
 
   return (
     <div className="space-y-6">
       <PageHeader
         title="Kalkulator Risiko Pembatalan"
         description="Masukkan profil booking untuk melihat perkiraan peluang pembatalan berdasarkan data historis. Ini bukan prediksi, melainkan probabilitas bersyarat observasional."
+        actions={
+          <ExportButtons
+            report="kalkulator-risiko"
+            disabled={!riskData || !submitted}
+            filters={{
+              hotel: submitted?.hotel,
+              deposit_type: submitted?.deposit_type,
+              market_segment: submitted?.market_segment,
+            }}
+            extra={{ lead_time: submitted?.lead_time }}
+          />
+        }
       />
 
       <div className="grid gap-6 lg:grid-cols-2">
