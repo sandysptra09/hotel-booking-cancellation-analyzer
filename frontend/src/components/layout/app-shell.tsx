@@ -11,6 +11,7 @@ import {
   LayoutDashboard,
   Lightbulb,
   Menu,
+  Users,
 } from "lucide-react";
 import { FilterBar } from "@/components/layout/filter-bar";
 import { AppLogo } from "@/components/shared/app-logo";
@@ -33,6 +34,7 @@ const NAV_ITEMS = [
   { href: "/kalkulator-risiko", label: "Kalkulator Risiko", icon: Calculator },
   { href: "/analisis-lead-time", label: "Analisis Lead Time", icon: Clock },
   { href: "/eksplorasi-dataset", label: "Eksplorasi Dataset", icon: Database },
+  { href: "/tentang", label: "Tentang & Tim", icon: Users },
 ];
 
 function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
@@ -43,8 +45,8 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
       {NAV_ITEMS.map((item, idx) => {
         const Icon = item.icon;
         const active = pathname === item.href;
-        // Separator antara Dashboard dan Insight, serta antara Kalkulator dan Probabilitas
-        const addSeparator = idx === 3;
+        // Separator antara Kalkulator dan Lead Time, serta sebelum Tentang & Tim
+        const addSeparator = idx === 3 || idx === 5;
         return (
           <React.Fragment key={item.href}>
             {addSeparator && <Separator className="my-2" />}
@@ -101,6 +103,8 @@ function ModeToggle() {
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
+  const hideFilterBar = pathname === "/tentang";
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col md:flex-row">
@@ -123,9 +127,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
         <Separator />
         <div className="p-4 text-xs text-muted-foreground space-y-1">
-          <p className="font-medium text-foreground">Sumber Data Akademik</p>
+          <p className="font-medium text-foreground">Antek antek Mahesa • RPL 5A</p>
           <p>Antonio et al. (2019), Data in Brief 22.</p>
-          <p>Perhitungan terpusat di FastAPI.</p>
+          <p>&copy; 2026 Probabilitas &amp; Statistika</p>
         </div>
       </aside>
 
@@ -171,7 +175,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </header>
 
         <main className="flex-1 p-4 md:p-6 space-y-6 max-w-7xl w-full mx-auto">
-          <FilterBar />
+          {!hideFilterBar && <FilterBar />}
           {children}
         </main>
       </div>
