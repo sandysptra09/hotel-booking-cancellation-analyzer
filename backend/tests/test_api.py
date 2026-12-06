@@ -208,3 +208,72 @@ def test_risk_calculator_endpoint(client: TestClient) -> None:
     )
     assert bad_res.status_code == 400
 
+
+
+# ---------------------------------------------------------------------------
+# Excel/PDF export
+# ---------------------------------------------------------------------------
+
+EXPORT_CASES = [
+    ("ringkasan", ""),
+    ("insight", ""),
+    ("probabilitas", "&confidence_level=0.9"),
+    ("uji-hipotesis", ""),
+    ("analisis-lead-time", ""),
+    ("kalkulator-risiko", "&hotel=City%20Hotel&lead_time=100"),
+    ("eksplorasi-dataset", ""),
+]
+
+
+@pytest.mark.parametrize("report,query", EXPORT_CASES)
+@pytest.mark.parametrize("fmt,magic", [("xlsx", b"PK"), ("pdf", b"%PDF")])
+def test_export_every_report_in_both_formats(client: TestClient, report, query, fmt, magic) -> None:
+    response = client.get(f"/api/v1/export/{report}?format={fmt}{query}")
+    assert response.status_code == 200, response.text
+    assert response.content.startswith(magic)
+    assert f'filename="laporan-{report}-' in response.headers["content-disposition"]
+
+
+def test_export_dataset_sheet_has_filtered_rows_without_leakage_columns(client: TestClient) -> None:
+    from io import BytesIO
+
+    from openpyxl import load_workbook
+
+    response = client.get("/api/v1/export/eksplorasi-dataset?format=xlsx&hotel=Resort%20Hotel")
+    assert response.status_code == 200
+    rows = list(load_workbook(BytesIO(response.content), read_only=True)["Data"].iter_rows(values_only=True))
+    header, body = rows[0], rows[1:]
+    assert len(body) == 20
+    assert "reservation_status" not in header and "reservation_status_date" not in header
+    assert {r[header.index("hotel")] for r in body} == {"Resort Hotel"}
+
+
+def test_export_numbers_match_api(client: TestClient) -> None:
+    from io import BytesIO
+
+    from openpyxl import load_workbook
+
+    api = client.get("/api/v1/overview").json()["data"]["hotel_breakdown"]
+    response = client.get("/api/v1/export/ringkasan?format=xlsx")
+    rows = list(load_workbook(BytesIO(response.content), read_only=True)["Per Hotel"].iter_rows(values_only=True))
+    exported = {r[0]: (r[1], r[2], r[4]) for r in rows[3:]}
+    for item in api:
+        assert exported[item["hotel"]] == (
+            item["total_bookings"],
+            item["canceled_bookings"],
+            pytest.approx(item["cancellation_rate"]),
+        )
+
+
+def test_export_outcome_reports_ignore_is_canceled_filter(client: TestClient) -> None:
+    response = client.get("/api/v1/export/probabilitas?format=xlsx&is_canceled=1")
+    assert response.status_code == 200
+
+
+def test_export_validation_errors(client: TestClient) -> None:
+    assert client.get("/api/v1/export/kalkulator-risiko?format=pdf").status_code == 400
+    assert client.get("/api/v1/export/ringkasan?format=docx").status_code == 422
+    assert client.get("/api/v1/export/unknown?format=pdf").status_code == 422
+    empty = client.get("/api/v1/export/ringkasan?format=pdf&lead_time_min=999")
+    assert empty.status_code == 422
+    assert "Tidak ada data" in empty.json()["detail"]
