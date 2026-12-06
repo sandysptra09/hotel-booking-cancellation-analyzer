@@ -8,11 +8,9 @@ import {
   Calculator,
   Clock,
   Database,
-  FlaskConical,
   LayoutDashboard,
   Lightbulb,
   Menu,
-  Percent,
 } from "lucide-react";
 import { FilterBar } from "@/components/layout/filter-bar";
 import { AppLogo } from "@/components/shared/app-logo";
@@ -33,8 +31,6 @@ const NAV_ITEMS = [
   { href: "/", label: "Ringkasan Dashboard", icon: LayoutDashboard },
   { href: "/insight", label: "Insight Utama", icon: Lightbulb },
   { href: "/kalkulator-risiko", label: "Kalkulator Risiko", icon: Calculator },
-  { href: "/probabilitas", label: "Analisis Probabilitas", icon: Percent },
-  { href: "/uji-hipotesis", label: "Uji Hipotesis", icon: FlaskConical },
   { href: "/analisis-lead-time", label: "Analisis Lead Time", icon: Clock },
   { href: "/eksplorasi-dataset", label: "Eksplorasi Dataset", icon: Database },
 ];
