@@ -116,7 +116,7 @@ export function RiskCalculatorPanel() {
               {/* Jenis Hotel */}
               <div className="space-y-1.5">
                 <Label htmlFor="risk-hotel">Jenis Hotel</Label>
-                <Select value={hotel} onValueChange={setHotel}>
+                <Select value={hotel} onValueChange={(v) => v && setHotel(v)}>
                   <SelectTrigger id="risk-hotel" className="h-10">
                     <SelectValue placeholder="Semua jenis hotel" />
                   </SelectTrigger>
@@ -163,7 +163,7 @@ export function RiskCalculatorPanel() {
               {/* Tipe Deposit */}
               <div className="space-y-1.5">
                 <Label htmlFor="risk-deposit">Tipe Deposit</Label>
-                <Select value={depositType} onValueChange={setDepositType}>
+                <Select value={depositType} onValueChange={(v) => v && setDepositType(v)}>
                   <SelectTrigger id="risk-deposit" className="h-10">
                     <SelectValue placeholder="Semua tipe deposit" />
                   </SelectTrigger>
@@ -181,7 +181,7 @@ export function RiskCalculatorPanel() {
               {/* Segmen Pasar */}
               <div className="space-y-1.5">
                 <Label htmlFor="risk-segment">Segmen Pasar</Label>
-                <Select value={marketSegment} onValueChange={setMarketSegment}>
+                <Select value={marketSegment} onValueChange={(v) => v && setMarketSegment(v)}>
                   <SelectTrigger id="risk-segment" className="h-10">
                     <SelectValue placeholder="Semua segmen" />
                   </SelectTrigger>
@@ -218,7 +218,7 @@ export function RiskCalculatorPanel() {
               <CardContent className="flex flex-col items-center justify-center py-16 text-center space-y-3">
                 <Calculator className="h-10 w-10 text-muted-foreground" />
                 <p className="text-sm text-muted-foreground">
-                  Isi form di kiri lalu klik "Hitung peluang batal" untuk melihat hasilnya.
+                  Isi form di kiri lalu klik &ldquo;Hitung peluang batal&rdquo; untuk melihat hasilnya.
                 </p>
               </CardContent>
             </Card>
