@@ -80,9 +80,12 @@ export function AboutPanel() {
       {/* Hero Header */}
       <Card className="overflow-hidden border-border/80 bg-card">
         <CardContent className="p-5 sm:p-6 md:p-8">
-          <div className="flex flex-col items-center text-center sm:items-start sm:text-left gap-4 max-w-3xl">
-            <div className="flex flex-col items-center gap-3 sm:flex-row sm:items-center sm:gap-4">
-              <AppLogo size={48} className="shrink-0" />
+          <div className="flex flex-col items-center text-center sm:flex-row sm:items-center sm:text-left gap-4 sm:gap-6 max-w-4xl">
+            <AppLogo
+              size={84}
+              className="h-20 w-20 sm:h-[88px] sm:w-[88px] shrink-0"
+            />
+            <div className="space-y-3">
               <div className="space-y-1">
                 <h1 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight leading-snug">
                   Hotel Booking Cancellation Analyzer
@@ -91,18 +94,18 @@ export function AboutPanel() {
                   Aplikasi Analisis Statistik Deskriptif &amp; Inferensial Pola Pembatalan Reservasi Hotel
                 </p>
               </div>
-            </div>
 
-            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 sm:gap-2">
-              <Badge variant="default" className="text-[11px] sm:text-xs font-medium">
-                Probabilitas dan Statistika
-              </Badge>
-              <Badge variant="secondary" className="text-[11px] sm:text-xs font-medium">
-                Kelas RPL 5A
-              </Badge>
-              <Badge variant="outline" className="text-[11px] sm:text-xs font-medium">
-                Kelompok: Antek antek Mahesa
-              </Badge>
+              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 sm:gap-2">
+                <Badge variant="default" className="text-[11px] sm:text-xs font-medium">
+                  Probabilitas dan Statistika
+                </Badge>
+                <Badge variant="secondary" className="text-[11px] sm:text-xs font-medium">
+                  Kelas RPL 5A
+                </Badge>
+                <Badge variant="outline" className="text-[11px] sm:text-xs font-medium">
+                  Kelompok: Antek antek Mahesa
+                </Badge>
+              </div>
             </div>
           </div>
         </CardContent>
