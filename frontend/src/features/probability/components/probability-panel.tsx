@@ -60,6 +60,12 @@ const GROUP_OPTIONS = [
   { value: "market_segment", label: "Segmen Pasar (market_segment — Eksploratori)", exploratory: true },
 ];
 
+const CONFIDENCE_ITEMS = [
+  { value: "0.9", label: "90%" },
+  { value: "0.95", label: "95% (Standar)" },
+  { value: "0.99", label: "99%" },
+];
+
 export function ProbabilityPanel() {
   const { filters, resetFilters } = useSharedFilters();
   const [groupBy, setGroupBy] = useState<string>("hotel");
@@ -148,7 +154,7 @@ export function ProbabilityPanel() {
             <span id="prob-group-by-label" className="block text-xs font-medium">
               Variabel Pengelompokan (G)
             </span>
-            <Select value={groupBy} onValueChange={(v) => v && setGroupBy(v)}>
+            <Select items={GROUP_OPTIONS} value={groupBy} onValueChange={(v) => v && setGroupBy(v)}>
               <SelectTrigger
                 id="prob-group-by"
                 aria-labelledby="prob-group-by-label"
@@ -171,6 +177,7 @@ export function ProbabilityPanel() {
               Tingkat Kepercayaan (Confidence Level)
             </span>
             <Select
+              items={CONFIDENCE_ITEMS}
               value={String(confidenceLevel)}
               onValueChange={(v) => setConfidenceLevel(Number(v))}
             >

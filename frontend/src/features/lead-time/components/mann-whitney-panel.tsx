@@ -31,6 +31,12 @@ import { useSharedFilters } from "@/contexts/filter-context";
 import { useMannWhitneyQuery } from "@/features/lead-time/hooks/use-lead-time-queries";
 import { formatDecimal, formatInt } from "@/lib/utils/format";
 
+const ALTERNATIVE_ITEMS = [
+  { value: "two-sided", label: "Two-sided (Dua sisi)" },
+  { value: "greater", label: "Greater (1 > 0)" },
+  { value: "less", label: "Less (1 < 0)" },
+];
+
 export function MannWhitneyPanel() {
   const { filters, resetFilters } = useSharedFilters();
   const [alternative, setAlternative] = useState<"two-sided" | "less" | "greater">(
@@ -57,6 +63,7 @@ export function MannWhitneyPanel() {
             Arah Uji:
           </span>
           <Select
+            items={ALTERNATIVE_ITEMS}
             value={alternative}
             onValueChange={(v) =>
               v && setAlternative(v as "two-sided" | "less" | "greater")
