@@ -150,7 +150,7 @@ export function ProbabilityPanel() {
 
       <Card>
         <CardContent className="p-4 flex flex-wrap items-end gap-4">
-          <div className="space-y-1.5 min-w-[260px]">
+          <div className="space-y-1.5 w-full sm:w-auto sm:min-w-[320px]">
             <span id="prob-group-by-label" className="block text-xs font-medium">
               Variabel Pengelompokan (G)
             </span>
@@ -158,7 +158,7 @@ export function ProbabilityPanel() {
               <SelectTrigger
                 id="prob-group-by"
                 aria-labelledby="prob-group-by-label"
-                className="h-9 text-xs"
+                className="h-9 w-full text-xs"
               >
                 <SelectValue />
               </SelectTrigger>
@@ -172,7 +172,7 @@ export function ProbabilityPanel() {
             </Select>
           </div>
 
-          <div className="space-y-1.5 min-w-[180px]">
+          <div className="space-y-1.5 w-full sm:w-auto sm:min-w-[180px]">
             <span id="prob-ci-level-label" className="block text-xs font-medium">
               Tingkat Kepercayaan (Confidence Level)
             </span>
@@ -184,7 +184,7 @@ export function ProbabilityPanel() {
               <SelectTrigger
                 id="prob-ci-level"
                 aria-labelledby="prob-ci-level-label"
-                className="h-9 text-xs"
+                className="h-9 w-full text-xs"
               >
                 <SelectValue />
               </SelectTrigger>

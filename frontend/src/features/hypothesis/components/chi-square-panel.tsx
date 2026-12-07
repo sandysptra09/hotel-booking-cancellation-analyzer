@@ -55,7 +55,7 @@ export function ChiSquarePanel({
     <div className="space-y-4">
       <Card>
         <CardContent className="p-4 flex flex-wrap items-center gap-4">
-          <div className="space-y-1.5 min-w-[280px]">
+          <div className="space-y-1.5 w-full sm:w-auto sm:min-w-[320px]">
             <span id="chi-var-label" className="block text-xs font-medium">
               Variabel Kategorikal yang Diuji terhadap <code>is_canceled</code>
             </span>
@@ -63,7 +63,7 @@ export function ChiSquarePanel({
               <SelectTrigger
                 id="chi-var"
                 aria-labelledby="chi-var-label"
-                className="h-9 text-xs"
+                className="h-9 w-full text-xs"
               >
                 <SelectValue />
               </SelectTrigger>
