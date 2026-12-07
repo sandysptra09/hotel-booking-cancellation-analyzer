@@ -67,4 +67,4 @@ pytest -v
 ## Dokumentasi Terkait
 
 - [README Utama Proyek](../README.md) — Gambaran umum sistem, cara menjalankan frontend dan backend, serta navigasi dokumentasi.
-- [Kontrak API (v1.2)](../docs/10-API-contract.md) — Spesifikasi lengkap seluruh 13 endpoint (termasuk `insights`, `risk-calculator`, dan `export/{report}`), parameter query, matriks filter, dan skema respons.
+- [Referensi Statistik & Arsitektur API](../docs/referensi-statistik/05-sensitivitas-duplikasi-dan-arsitektur-api.md) — Pemetaan arsitektur backend/frontend dan endpoint API (dokumentasi interaktif lengkap tersedia di `/docs` Swagger UI saat server berjalan).

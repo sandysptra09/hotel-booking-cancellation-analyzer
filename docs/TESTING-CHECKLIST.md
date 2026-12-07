@@ -130,7 +130,7 @@ Verifikasi angka UI terhadap baseline resmi proyek pada kondisi **tanpa filter**
 
 ## H. API dan Integration Smoke Test (13 Endpoint)
 
-Verifikasi melalui tab *Network* browser atau akses langsung URL API sesuai [10 — Kontrak API](./10-API-contract.md):
+Verifikasi melalui tab *Network* browser atau akses langsung URL API (Swagger UI di `http://127.0.0.1:8000/docs`):
 
 | ID | Method & Endpoint | Kategori Integrasi UI | Expected Result | Status | Actual Result / Bukti | Catatan |
 | :-: | :--- | :--- | :--- | :---: | :--- | :--- |
@@ -174,4 +174,4 @@ Total skenario pada checklist ini: **`60` skenario** (`6 PRE` + `13 FUN` + `20 S
 
 ---
 
-**Referensi Terkait:** [00 — Panduan Umum](./panduan-pengujian/00-panduan-pengujian.md) | [06 — Metodologi Statistik](./06-statistical-methodology.md) | [10 — Kontrak API](./10-API-contract.md) | [11 — Strategi Pengujian](./11-testing-strategy.md)
+**Referensi Terkait:** [00 — Panduan Umum](./panduan-pengujian/00-panduan-pengujian.md) | [01 — Landasan Metodologi & Data](./referensi-statistik/01-landasan-metodologi-dan-data.md) | [05 — Arsitektur API](./referensi-statistik/05-sensitivitas-duplikasi-dan-arsitektur-api.md)

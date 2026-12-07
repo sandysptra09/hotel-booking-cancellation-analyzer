@@ -73,9 +73,9 @@ Aplikasi mendukung **toggle Mode Sederhana (untuk manajemen hotel) & Mode Statis
 
 ```text
 hotel-booking-cancellation-analyzer/
-├── AGENTS.md / README.md / .gitignore
-├── docs/                          # Spesifikasi produk, metodologi, arsitektur, API contract
-├── tasks/                         # Task breakdown Phase 01–06
+├── README.md / .gitignore
+├── docs/                          # Panduan pengujian, checklist terpusat, & referensi statistik
+├── references/                    # Publikasi akademik dataset (PDF)
 ├── backend/
 │   ├── app/
 │   │   ├── main.py                # Entry point FastAPI, CORS, lifespan, error handlers
@@ -206,7 +206,6 @@ Dokumentasi interaktif Swagger/OpenAPI tersedia di `http://localhost:8000/docs` 
 
 Seluruh dokumentasi proyek tersedia dalam Bahasa Indonesia pada direktori berikut:
 
-- [docs/](docs/) — Spesifikasi umum proyek (`00-project-overview.md` hingga `12-development-roadmap.md`), mencakup desain penelitian, kamus data, arsitektur sistem, panduan UI/UX, dan kontrak API.
 - **Panduan Pengujian & Checklist (`docs/panduan-pengujian/` & `docs/TESTING-CHECKLIST.md`):**
   - [Testing Checklist Terpusat](docs/TESTING-CHECKLIST.md): Lembar verifikasi end-to-end (`57` skenario) untuk seluruh fitur, angka statistik, responsivitas, dan 10 endpoint API.
   - [00 — Panduan Umum Pengujian Aplikasi](docs/panduan-pengujian/00-panduan-pengujian.md): Persiapan environment, startup aplikasi, navigasi, dan aturan `FilterBar`.
