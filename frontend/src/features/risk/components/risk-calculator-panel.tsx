@@ -132,8 +132,10 @@ export function RiskCalculatorPanel() {
               <div className="space-y-1.5">
                 <Label htmlFor="risk-hotel">Jenis Hotel</Label>
                 <Select value={hotel} onValueChange={(v) => v && setHotel(v)}>
-                  <SelectTrigger id="risk-hotel" className="h-10">
-                    <SelectValue placeholder="Semua jenis hotel" />
+                  <SelectTrigger id="risk-hotel" className="h-10 w-full">
+                    <SelectValue>
+                      {hotel === ALL_VALUE ? "Semua jenis hotel" : hotel}
+                    </SelectValue>
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value={ALL_VALUE}>Semua jenis hotel</SelectItem>
@@ -175,40 +177,45 @@ export function RiskCalculatorPanel() {
                 </p>
               </div>
 
-              {/* Tipe Deposit */}
-              <div className="space-y-1.5">
-                <Label htmlFor="risk-deposit">Tipe Deposit</Label>
-                <Select value={depositType} onValueChange={(v) => v && setDepositType(v)}>
-                  <SelectTrigger id="risk-deposit" className="h-10">
-                    <SelectValue placeholder="Semua tipe deposit" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value={ALL_VALUE}>Semua tipe deposit</SelectItem>
-                    {DEPOSIT_TYPES.map((d) => (
-                      <SelectItem key={d} value={d}>
-                        {d}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
+              {/* Tipe Deposit & Segmen Pasar berdampingan */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                  <Label htmlFor="risk-deposit">Tipe Deposit</Label>
+                  <Select value={depositType} onValueChange={(v) => v && setDepositType(v)}>
+                    <SelectTrigger id="risk-deposit" className="h-10 w-full">
+                      <SelectValue>
+                        {depositType === ALL_VALUE ? "Semua tipe deposit" : depositType}
+                      </SelectValue>
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value={ALL_VALUE}>Semua tipe deposit</SelectItem>
+                      {DEPOSIT_TYPES.map((d) => (
+                        <SelectItem key={d} value={d}>
+                          {d}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
 
-              {/* Segmen Pasar */}
-              <div className="space-y-1.5">
-                <Label htmlFor="risk-segment">Segmen Pasar</Label>
-                <Select value={marketSegment} onValueChange={(v) => v && setMarketSegment(v)}>
-                  <SelectTrigger id="risk-segment" className="h-10">
-                    <SelectValue placeholder="Semua segmen" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value={ALL_VALUE}>Semua segmen</SelectItem>
-                    {MARKET_SEGMENTS.map((m) => (
-                      <SelectItem key={m} value={m}>
-                        {m}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                <div className="space-y-1.5">
+                  <Label htmlFor="risk-segment">Segmen Pasar</Label>
+                  <Select value={marketSegment} onValueChange={(v) => v && setMarketSegment(v)}>
+                    <SelectTrigger id="risk-segment" className="h-10 w-full">
+                      <SelectValue>
+                        {marketSegment === ALL_VALUE ? "Semua segmen" : marketSegment}
+                      </SelectValue>
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value={ALL_VALUE}>Semua segmen</SelectItem>
+                      {MARKET_SEGMENTS.map((m) => (
+                        <SelectItem key={m} value={m}>
+                          {m}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
               </div>
 
               <Button
