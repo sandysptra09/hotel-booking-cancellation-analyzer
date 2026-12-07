@@ -76,59 +76,76 @@ export function FilterBar() {
   if (isSimple) {
     return (
       <Card className="bg-card/80">
-        <CardContent className="p-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center gap-2 shrink-0">
-              <Filter className="h-4 w-4 text-primary" aria-hidden="true" />
-              <span className="text-sm font-semibold">Filter</span>
+        <CardContent className="p-3.5 sm:p-4">
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+            <div className="flex items-center justify-between gap-2 sm:justify-start shrink-0">
+              <div className="flex items-center gap-2">
+                <Filter className="h-4 w-4 text-primary" aria-hidden="true" />
+                <span className="text-sm font-semibold">Filter</span>
+                {activeFilterCount > 0 && (
+                  <Badge variant="secondary" className="text-xs">
+                    {activeFilterCount} aktif
+                  </Badge>
+                )}
+              </div>
               {activeFilterCount > 0 && (
-                <Badge variant="secondary" className="text-xs">
-                  {activeFilterCount} aktif
-                </Badge>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={handleReset}
+                  className="h-8 gap-1 text-xs sm:hidden"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  Atur ulang
+                </Button>
               )}
             </div>
 
-            {/* Hotel dropdown — selalu tampil di mode sederhana */}
-            <div className="min-w-[180px]">
-              <Select
-                value={filters.hotel ?? ALL_VALUE}
-                onValueChange={(val) =>
-                  updateFilter("hotel", !val || val === ALL_VALUE ? undefined : val)
-                }
+            <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center sm:gap-3">
+              {/* Hotel dropdown — selalu tampil di mode sederhana */}
+              <div className="sm:min-w-[180px]">
+                <Select
+                  value={filters.hotel ?? ALL_VALUE}
+                  onValueChange={(val) =>
+                    updateFilter("hotel", !val || val === ALL_VALUE ? undefined : val)
+                  }
+                >
+                  <SelectTrigger aria-label="Pilih jenis hotel" className="h-9 w-full text-xs">
+                    <SelectValue>
+                      {filters.hotel ?? "Semua Hotel"}
+                    </SelectValue>
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value={ALL_VALUE}>Semua Hotel</SelectItem>
+                    <SelectItem value="City Hotel">City Hotel</SelectItem>
+                    <SelectItem value="Resort Hotel">Resort Hotel</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              {/* Tombol Filter Lanjutan */}
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setExpanded((p) => !p)}
+                className="h-9 w-full sm:w-auto gap-1.5 text-xs justify-center"
+                aria-expanded={expanded}
               >
-                <SelectTrigger aria-label="Pilih jenis hotel" className="h-9 text-xs">
-                  <SelectValue placeholder="Semua hotel" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value={ALL_VALUE}>Semua hotel</SelectItem>
-                  <SelectItem value="City Hotel">City Hotel</SelectItem>
-                  <SelectItem value="Resort Hotel">Resort Hotel</SelectItem>
-                </SelectContent>
-              </Select>
+                {expanded ? (
+                  <ChevronUp className="h-3.5 w-3.5" />
+                ) : (
+                  <ChevronDown className="h-3.5 w-3.5" />
+                )}
+                Filter lanjutan
+              </Button>
             </div>
-
-            {/* Tombol Filter Lanjutan */}
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setExpanded((p) => !p)}
-              className="h-9 gap-1.5 text-xs"
-              aria-expanded={expanded}
-            >
-              {expanded ? (
-                <ChevronUp className="h-3.5 w-3.5" />
-              ) : (
-                <ChevronDown className="h-3.5 w-3.5" />
-              )}
-              Filter lanjutan
-            </Button>
 
             {activeFilterCount > 0 && (
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={handleReset}
-                className="h-9 gap-1.5 text-xs"
+                className="hidden sm:inline-flex h-9 gap-1.5 text-xs"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 Atur ulang
@@ -138,7 +155,7 @@ export function FilterBar() {
 
           {/* Panel filter lanjutan (dilipat) */}
           {expanded && (
-            <div className="mt-4 pt-4 border-t grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            <div className="mt-3.5 pt-3.5 border-t grid grid-cols-2 gap-3 lg:grid-cols-5">
               <div className="space-y-1">
                 <span className="block text-xs font-medium">Status Pembatalan</span>
                 <Select
@@ -154,8 +171,14 @@ export function FilterBar() {
                     )
                   }
                 >
-                  <SelectTrigger className="h-9 text-xs">
-                    <SelectValue placeholder="Semua Status" />
+                  <SelectTrigger className="h-9 w-full text-xs">
+                    <SelectValue>
+                      {filters.is_canceled === 1
+                        ? "Dibatalkan"
+                        : filters.is_canceled === 0
+                          ? "Tidak Dibatalkan"
+                          : "Semua Status"}
+                    </SelectValue>
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value={ALL_VALUE}>Semua Status</SelectItem>
@@ -176,8 +199,10 @@ export function FilterBar() {
                     )
                   }
                 >
-                  <SelectTrigger className="h-9 text-xs">
-                    <SelectValue placeholder="Semua Tipe" />
+                  <SelectTrigger className="h-9 w-full text-xs">
+                    <SelectValue>
+                      {filters.customer_type ?? "Semua Tipe"}
+                    </SelectValue>
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value={ALL_VALUE}>Semua Tipe</SelectItem>
@@ -201,8 +226,10 @@ export function FilterBar() {
                     )
                   }
                 >
-                  <SelectTrigger className="h-9 text-xs">
-                    <SelectValue placeholder="Semua Deposit" />
+                  <SelectTrigger className="h-9 w-full text-xs">
+                    <SelectValue>
+                      {filters.deposit_type ?? "Semua Deposit"}
+                    </SelectValue>
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value={ALL_VALUE}>Semua Deposit</SelectItem>
@@ -226,8 +253,10 @@ export function FilterBar() {
                     )
                   }
                 >
-                  <SelectTrigger className="h-9 text-xs">
-                    <SelectValue placeholder="Semua Segmen" />
+                  <SelectTrigger className="h-9 w-full text-xs">
+                    <SelectValue>
+                      {filters.market_segment ?? "Semua Segmen"}
+                    </SelectValue>
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value={ALL_VALUE}>Semua Segmen</SelectItem>
@@ -240,7 +269,7 @@ export function FilterBar() {
                 </Select>
               </div>
 
-              <div className="space-y-1">
+              <div className="col-span-2 lg:col-span-1 space-y-1">
                 <span className="block text-xs font-medium">Rentang Lead Time (hari)</span>
                 <div className="flex items-center gap-1.5">
                   <Label htmlFor="filter-lead-min-s" className="sr-only">
@@ -312,7 +341,7 @@ export function FilterBar() {
           </Button>
         </div>
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-6">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-6">
           <div className="space-y-1">
             <span id="filter-hotel-label" className="block text-xs font-medium">
               Jenis Hotel (<code>hotel</code>)
@@ -326,9 +355,11 @@ export function FilterBar() {
               <SelectTrigger
                 id="filter-hotel"
                 aria-labelledby="filter-hotel-label"
-                className="h-9 text-xs"
+                className="h-9 w-full text-xs"
               >
-                <SelectValue placeholder="Semua Hotel" />
+                <SelectValue>
+                  {filters.hotel ?? "Semua Hotel"}
+                </SelectValue>
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value={ALL_VALUE}>Semua Hotel</SelectItem>
@@ -358,9 +389,15 @@ export function FilterBar() {
               <SelectTrigger
                 id="filter-canceled"
                 aria-labelledby="filter-canceled-label"
-                className="h-9 text-xs"
+                className="h-9 w-full text-xs"
               >
-                <SelectValue placeholder="Semua Status" />
+                <SelectValue>
+                  {filters.is_canceled === 1
+                    ? "Dibatalkan (1)"
+                    : filters.is_canceled === 0
+                      ? "Tidak Dibatalkan (0)"
+                      : "Semua Status (0 & 1)"}
+                </SelectValue>
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value={ALL_VALUE}>Semua Status (0 &amp; 1)</SelectItem>
@@ -386,9 +423,11 @@ export function FilterBar() {
               <SelectTrigger
                 id="filter-customer"
                 aria-labelledby="filter-customer-label"
-                className="h-9 text-xs"
+                className="h-9 w-full text-xs"
               >
-                <SelectValue placeholder="Semua Tipe" />
+                <SelectValue>
+                  {filters.customer_type ?? "Semua Tipe"}
+                </SelectValue>
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value={ALL_VALUE}>Semua Tipe</SelectItem>
@@ -417,9 +456,11 @@ export function FilterBar() {
               <SelectTrigger
                 id="filter-deposit"
                 aria-labelledby="filter-deposit-label"
-                className="h-9 text-xs"
+                className="h-9 w-full text-xs"
               >
-                <SelectValue placeholder="Semua Deposit" />
+                <SelectValue>
+                  {filters.deposit_type ?? "Semua Deposit"}
+                </SelectValue>
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value={ALL_VALUE}>Semua Deposit</SelectItem>
@@ -448,9 +489,11 @@ export function FilterBar() {
               <SelectTrigger
                 id="filter-segment"
                 aria-labelledby="filter-segment-label"
-                className="h-9 text-xs"
+                className="h-9 w-full text-xs"
               >
-                <SelectValue placeholder="Semua Segmen" />
+                <SelectValue>
+                  {filters.market_segment ?? "Semua Segmen"}
+                </SelectValue>
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value={ALL_VALUE}>Semua Segmen</SelectItem>
