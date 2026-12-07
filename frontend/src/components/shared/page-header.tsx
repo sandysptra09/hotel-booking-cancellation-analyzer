@@ -42,6 +42,16 @@ export function PageHeader({
   );
 }
 
+export const CHART_TOOLTIP_STYLE: React.CSSProperties = {
+  backgroundColor: "var(--popover)",
+  color: "var(--popover-foreground)",
+  border: "1px solid var(--border)",
+  borderRadius: "10px",
+  boxShadow: "0 6px 18px rgba(0, 0, 0, 0.08)",
+  fontSize: "12px",
+  padding: "8px 12px",
+};
+
 export function KpiCard({
   title,
   value,
@@ -54,12 +64,16 @@ export function KpiCard({
   icon?: React.ReactNode;
 }) {
   return (
-    <Card>
+    <Card className="hover:shadow-md transition-shadow duration-200">
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
         <CardTitle className="text-sm font-medium text-muted-foreground">
           {title}
         </CardTitle>
-        {icon}
+        {icon && (
+          <div className="rounded-lg bg-muted p-1.5 text-foreground shrink-0">
+            {icon}
+          </div>
+        )}
       </CardHeader>
       <CardContent>
         <div className="text-2xl font-bold tracking-tight tabular-nums">{value}</div>

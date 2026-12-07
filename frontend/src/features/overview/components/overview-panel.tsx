@@ -20,7 +20,11 @@ import {
   YAxis,
 } from "recharts";
 import { ExportButtons } from "@/components/shared/export-buttons";
-import { MethodologyNote, PageHeader } from "@/components/shared/page-header";
+import {
+  CHART_TOOLTIP_STYLE,
+  MethodologyNote,
+  PageHeader,
+} from "@/components/shared/page-header";
 import { EmptyState, ErrorState, LoadingState } from "@/components/shared/states";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
@@ -169,7 +173,7 @@ export function OverviewPanel() {
                 <div className="flex-1 space-y-3">
                   <p className="text-3xl font-bold leading-tight">
                     Dari{" "}
-                    <span className="text-rose-600">100</span> booking,{" "}
+                    <span className="text-foreground">100</span> booking,{" "}
                     <span className="text-rose-600">{canceledPer100}</span> dibatalkan
                   </p>
                   <p className="text-muted-foreground text-sm">
@@ -182,7 +186,7 @@ export function OverviewPanel() {
                     {ov.hotel_breakdown.map((h) => (
                       <div
                         key={h.hotel}
-                        className="rounded-lg border bg-card p-4 space-y-1"
+                        className="rounded-lg border bg-card p-4 space-y-1 transition-shadow duration-200 hover:shadow-sm"
                       >
                         <p className="text-sm font-semibold">{h.hotel}</p>
                         <p className="text-2xl font-bold tabular-nums">
@@ -250,7 +254,10 @@ export function OverviewPanel() {
                         style: { textAnchor: "middle", fontSize: 11 },
                       }}
                     />
-                    <Tooltip formatter={(value) => formatInt(Number(value))} />
+                    <Tooltip
+                      contentStyle={CHART_TOOLTIP_STYLE}
+                      formatter={(value) => formatInt(Number(value))}
+                    />
                     <Legend />
                     <Bar dataKey="Tidak Dibatalkan (0)" fill="#059669" radius={[4, 4, 0, 0]} />
                     <Bar dataKey="Dibatalkan (1)" fill="#e11d48" radius={[4, 4, 0, 0]} />
@@ -454,7 +461,10 @@ export function OverviewPanel() {
                           style: { textAnchor: "middle", fontSize: 11 },
                         }}
                       />
-                      <Tooltip formatter={(value) => formatInt(Number(value))} />
+                      <Tooltip
+                      contentStyle={CHART_TOOLTIP_STYLE}
+                      formatter={(value) => formatInt(Number(value))}
+                    />
                       <Legend />
                       <Bar dataKey="Tidak Dibatalkan (0)" fill="#059669" radius={[4, 4, 0, 0]} />
                       <Bar dataKey="Dibatalkan (1)" fill="#e11d48" radius={[4, 4, 0, 0]} />

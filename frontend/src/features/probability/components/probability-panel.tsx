@@ -12,7 +12,12 @@ import {
   YAxis,
 } from "recharts";
 import { ExportButtons } from "@/components/shared/export-buttons";
-import { KpiCard, MethodologyNote, PageHeader } from "@/components/shared/page-header";
+import {
+  CHART_TOOLTIP_STYLE,
+  KpiCard,
+  MethodologyNote,
+  PageHeader,
+} from "@/components/shared/page-header";
 import { PlainSummaryBox } from "@/components/shared/plain-summary-box";
 import {
   EmptyState,
@@ -266,6 +271,7 @@ export function ProbabilityPanel() {
                       }}
                     />
                     <Tooltip
+                      contentStyle={CHART_TOOLTIP_STYLE}
                       formatter={(val, _name, item) => [
                         `${val}% (n = ${formatInt((item?.payload as { trials?: number })?.trials)})`,
                         "Probabilitas",

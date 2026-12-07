@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { EmptyState, ErrorState, LoadingState } from "@/components/shared/states";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
@@ -44,7 +44,10 @@ export function InsightsPanel() {
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {insights.map((ins) => (
-          <Card key={ins.id} className="flex flex-col">
+          <Card
+            key={ins.id}
+            className="flex flex-col border-t-2 border-t-primary/20 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
+          >
             <CardHeader className="pb-2">
               <div className="flex items-center justify-between gap-2">
                 <Badge variant="secondary" className="text-xs">

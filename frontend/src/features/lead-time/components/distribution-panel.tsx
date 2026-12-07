@@ -11,7 +11,11 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { KpiCard, MethodologyNote } from "@/components/shared/page-header";
+import {
+  CHART_TOOLTIP_STYLE,
+  KpiCard,
+  MethodologyNote,
+} from "@/components/shared/page-header";
 import { EmptyState, ErrorState, LoadingState } from "@/components/shared/states";
 import {
   Card,
@@ -153,6 +157,7 @@ export function LeadTimeDistributionPanel() {
                   }}
                 />
                 <Tooltip
+                  contentStyle={CHART_TOOLTIP_STYLE}
                   formatter={(val) => [formatInt(Number(val)), "Jumlah Reservasi"]}
                 />
                 <Bar dataKey="count" fill="#2563eb" radius={[3, 3, 0, 0]} />
