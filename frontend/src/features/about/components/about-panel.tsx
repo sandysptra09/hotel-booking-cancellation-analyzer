@@ -61,6 +61,8 @@ const TEAM_MEMBERS: TeamMember[] = [
     nim: "2401413",
     role: "Backend & Statistical Engine",
     initials: "IF",
+    photo: "/team/ihsan.jpg",
+    photoPosition: "object-[50%_37%]",
   },
   {
     name: "Sandy Saputra",
