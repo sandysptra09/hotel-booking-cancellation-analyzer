@@ -15,7 +15,10 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Hotel Booking Cancellation Analyzer — Analisis Statistik",
+  title: {
+    default: "Hotel Booking Cancellation Analyzer",
+    template: "%s | Hotel Booking Cancellation Analyzer",
+  },
   description:
     "Aplikasi analisis statistik deskriptif dan inferensial untuk pola pembatalan reservasi hotel.",
 };
