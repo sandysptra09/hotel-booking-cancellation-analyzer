@@ -80,7 +80,7 @@ Aplikasi mendukung **toggle Mode Sederhana (untuk manajemen hotel) & Mode Statis
 ```text
 hotel-booking-cancellation-analyzer/
 ├── README.md / .gitignore
-├── docs/                          # Panduan pengujian, checklist terpusat, & referensi statistik
+├── docs/                          # Manual book (PDF), panduan pengujian, checklist, & referensi statistik
 ├── references/                    # Publikasi akademik dataset (PDF)
 ├── backend/
 │   ├── app/
@@ -222,6 +222,9 @@ Dokumentasi interaktif Swagger/OpenAPI tersedia di `http://localhost:8000/docs` 
 
 Seluruh dokumentasi proyek tersedia dalam Bahasa Indonesia pada direktori berikut:
 
+- **Manual Book Pengguna (`docs/manual-book/`):**
+  - [Manual Book — Akses Online (Deploy Vercel + Render)](docs/manual-book/Manual_Book_Akses_Online_-_Hotel_Booking_Cancellation_Analyzer.pdf): Panduan lengkap penggunaan aplikasi versi online tanpa instalasi (`14` halaman, mencakup tautan produksi, catatan *cold start*, dan *troubleshooting* online).
+  - [Manual Book — Akses Lokal (Lengkap dengan Screenshot)](docs/manual-book/Manual_Book_Akses_Lokal_-_Hotel_Booking_Cancellation_Analyzer.pdf): Panduan instalasi dan penggunaan aplikasi secara lokal di komputer sendiri (`25` halaman, dilengkapi tangkapan layar tiap halaman).
 - **Panduan Pengujian & Checklist (`docs/panduan-pengujian/` & `docs/TESTING-CHECKLIST.md`):**
   - [Testing Checklist Terpusat](docs/TESTING-CHECKLIST.md): Lembar verifikasi end-to-end (`60` skenario) untuk seluruh fitur, angka statistik, responsivitas, dan 13 endpoint API.
   - [00 — Panduan Umum Pengujian Aplikasi](docs/panduan-pengujian/00-panduan-pengujian.md): Persiapan environment, startup aplikasi, navigasi, dan aturan `FilterBar`.
