@@ -50,7 +50,13 @@ const NAV_GROUPS = [
   },
 ];
 
-const HIDE_FILTER_ROUTES = new Set(["/insight", "/kalkulator-risiko", "/tentang"]);
+const SHOW_FILTER_ROUTES = new Set([
+  "/",
+  "/analisis-lead-time",
+  "/eksplorasi-dataset",
+  "/probabilitas",
+  "/uji-hipotesis",
+]);
 
 function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname();
@@ -133,7 +139,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
   const { isSimple } = useUIMode();
-  const hideFilterBar = HIDE_FILTER_ROUTES.has(pathname);
+  const showFilterBar = SHOW_FILTER_ROUTES.has(pathname);
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col md:flex-row">
@@ -211,7 +217,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </header>
 
         <main className="flex-1 p-4 md:p-6 space-y-6 max-w-7xl w-full mx-auto">
-          {!hideFilterBar && <FilterBar />}
+          {showFilterBar && <FilterBar />}
           {children}
         </main>
       </div>
