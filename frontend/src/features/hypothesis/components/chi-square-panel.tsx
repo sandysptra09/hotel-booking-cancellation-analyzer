@@ -59,7 +59,7 @@ export function ChiSquarePanel({
             <span id="chi-var-label" className="block text-xs font-medium">
               Variabel Kategorikal yang Diuji terhadap <code>is_canceled</code>
             </span>
-            <Select value={variable} onValueChange={(v) => v && onVariableChange(v)}>
+            <Select items={CHI_SQUARE_VARS} value={variable} onValueChange={(v) => v && onVariableChange(v)}>
               <SelectTrigger
                 id="chi-var"
                 aria-labelledby="chi-var-label"
