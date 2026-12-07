@@ -12,8 +12,9 @@ from fastapi import HTTPException, Query, Request
 from app.services.filters import FilterParams, FilterValidationError, apply_filters
 
 MULTIPLE_TESTING_NOTE = (
-    "Unadjusted p-value is reported by default. Global Holm correction is not applied "
-    "automatically across ad-hoc queries; interpret exploratory comparisons cautiously."
+    "Nilai p (p-value) yang dilaporkan secara default belum disesuaikan untuk pengujian "
+    "berganda. Koreksi Holm global tidak diterapkan otomatis pada kueri ad-hoc; "
+    "tafsirkan perbandingan eksploratori dengan hati-hati."
 )
 
 

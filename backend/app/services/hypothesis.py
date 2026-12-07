@@ -265,9 +265,10 @@ def compute_mann_whitney(
         "has_ties": has_ties,
         "effect_size": rank_biserial,
         "effect_size_definition": (
-            "Rank-biserial correlation r_rb = (2 * U_1) / (n_1 * n_0) - 1, where U_1 is "
-            "the Mann-Whitney U statistic for is_canceled=1 vs is_canceled=0. Positive values "
-            "indicate canceled bookings tend to have higher ranks."
+            "Korelasi rank-biserial r_rb = (2 * U_1) / (n_1 * n_0) - 1, dengan U_1 adalah "
+            "statistik Mann-Whitney U untuk kelompok dibatalkan (is_canceled=1) dibandingkan "
+            "tidak dibatalkan (is_canceled=0). Nilai positif menunjukkan reservasi yang "
+            "dibatalkan cenderung memiliki peringkat lead_time lebih tinggi."
         ),
         "sample_size": n_total,
         "excluded_missing_count": excluded_missing_count,

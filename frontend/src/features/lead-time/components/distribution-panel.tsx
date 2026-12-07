@@ -11,7 +11,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { KpiCard } from "@/components/shared/page-header";
+import { KpiCard, MethodologyNote } from "@/components/shared/page-header";
 import { EmptyState, ErrorState, LoadingState } from "@/components/shared/states";
 import {
   Card,
@@ -114,7 +114,7 @@ export function LeadTimeDistributionPanel() {
             </Select>
           </div>
         </CardHeader>
-        <CardContent>
+        <CardContent className="space-y-4">
           <div
             className="h-72 w-full"
             role="img"
@@ -157,6 +157,29 @@ export function LeadTimeDistributionPanel() {
               </BarChart>
             </ResponsiveContainer>
           </div>
+
+          <MethodologyNote title="Catatan Interpretasi Histogram Lead Time">
+            Sumbu mendatar (X) menunjukkan rentang waktu tunggu pemesanan sebelum tanggal
+            kedatangan (<code>lead_time</code> dalam hari) yang dibagi ke dalam {bins} kelas
+            (bin), sedangkan sumbu tegak (Y) menunjukkan jumlah reservasi pada tiap rentang.{" "}
+            {typeof numSummary?.mean === "number" &&
+            typeof numSummary?.median === "number" &&
+            numSummary.mean > numSummary.median ? (
+              <>
+                Karena rata-rata ({formatDecimal(numSummary.mean, 2)} hari) lebih besar dari
+                median ({formatDecimal(numSummary.median, 1)} hari), distribusi bersifat menceng
+                ke kanan (<em>right-skewed</em>): mayoritas reservasi dipesan dekat dengan tanggal
+                kedatangan, sementara sebagian kecil dipesan jauh hari sebelumnya. Oleh karena itu,
+                median dan IQR lebih representatif sebagai ukuran pemusatan dibanding mean.{" "}
+              </>
+            ) : (
+              <>
+                Rata-rata dan median menunjukkan pola sebaran pemesanan pada populasi filter aktif.{" "}
+              </>
+            )}
+            Mengubah <strong>Jumlah Bin</strong> hanya menyesuaikan tingkat ketelitian tampilan
+            histogram dan tidak memengaruhi nilai statistik deskriptif maupun uji Mann–Whitney U.
+          </MethodologyNote>
         </CardContent>
       </Card>
     </div>
