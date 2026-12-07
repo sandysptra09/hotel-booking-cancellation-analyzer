@@ -223,7 +223,7 @@ Dokumentasi interaktif Swagger/OpenAPI tersedia di `http://localhost:8000/docs` 
 Seluruh dokumentasi proyek tersedia dalam Bahasa Indonesia pada direktori berikut:
 
 - **Panduan Pengujian & Checklist (`docs/panduan-pengujian/` & `docs/TESTING-CHECKLIST.md`):**
-  - [Testing Checklist Terpusat](docs/TESTING-CHECKLIST.md): Lembar verifikasi end-to-end (`57` skenario) untuk seluruh fitur, angka statistik, responsivitas, dan 10 endpoint API.
+  - [Testing Checklist Terpusat](docs/TESTING-CHECKLIST.md): Lembar verifikasi end-to-end (`60` skenario) untuk seluruh fitur, angka statistik, responsivitas, dan 13 endpoint API.
   - [00 — Panduan Umum Pengujian Aplikasi](docs/panduan-pengujian/00-panduan-pengujian.md): Persiapan environment, startup aplikasi, navigasi, dan aturan `FilterBar`.
   - [01 — Panduan Pengujian Dashboard Overview](docs/panduan-pengujian/01-dashboard-overview.md): Pengujian KPI utama, grafik hotel, anomali, dan *EmptyState* pada `/`.
   - [02 — Panduan Pengujian Analisis Probabilitas](docs/panduan-pengujian/02-analisis-probabilitas.md): Pengujian probabilitas empiris keseluruhan & per kategori pada `/probabilitas`.
@@ -237,4 +237,11 @@ Seluruh dokumentasi proyek tersedia dalam Bahasa Indonesia pada direktori beriku
   - [02 — Statistik Deskriptif dan Probabilitas](docs/referensi-statistik/02-statistik-deskriptif-dan-probabilitas.md): Mean, median, IQR, standar deviasi (`ddof=1`), probabilitas empiris, dan Wilson *Confidence Interval*.
   - [03 — Uji Chi-Square, Fisher's Exact Test, Monte Carlo Chi-Square, dan Cramér's V](docs/referensi-statistik/03-uji-chi-square-fisher-monte-carlo-cramers-v.md): Uji asosiasi kategorikal, pemeriksaan *expected counts*, mekanisme *fallback*, *effect size*, dan penanganan *p-value underflow*.
   - [04 — Uji Mann–Whitney U dan Rank-Biserial Correlation](docs/referensi-statistik/04-mann-whitney-dan-rank-biserial.md): Uji peringkat non-parametrik `lead_time`, metode *exact* vs *asymptotic* (*ties* & *continuity correction*), serta arah tanda $r_{rb}$.
-  - [05 — Sensitivitas Duplikasi dan Arsitektur API](docs/referensi-statistik/05-sensitivitas-duplikasi-dan-arsitektur-api.md): Perbandingan dataset penuh vs deduplikasi sementara, arsitektur backend/frontend, dan pemetaan 10 endpoint API.
+  - [05 — Sensitivitas Duplikasi dan Arsitektur API](docs/referensi-statistik/05-sensitivitas-duplikasi-dan-arsitektur-api.md): Perbandingan dataset penuh vs deduplikasi sementara, arsitektur backend/frontend, dan pemetaan endpoint API.
+
+---
+
+## 9. Lisensi
+
+- **Kode Sumber Aplikasi:** Dirilis di bawah [MIT License](LICENSE) — © 2026 Kelompok Antek antek Mahesa (RPL 5A).
+- **Dataset & Publikasi Asli:** *Hotel Booking Demand Dataset* (`backend/data/raw/hotel_bookings.csv`) tetap tunduk pada lisensi dan atribusi penulis aslinya: Antonio, N., de Almeida, A., & Nunes, L. (2019), *Data in Brief 22*, 41–49 (**CC BY 4.0**).
