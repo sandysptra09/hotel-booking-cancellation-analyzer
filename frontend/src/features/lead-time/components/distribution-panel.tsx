@@ -126,7 +126,7 @@ export function LeadTimeDistributionPanel() {
                   range: `${Math.round(b.bin_start)}–${Math.round(b.bin_end)}`,
                   count: b.count,
                 }))}
-                margin={{ top: 10, right: 20, left: 10, bottom: 25 }}
+                margin={{ top: 10, right: 16, left: 18, bottom: 28 }}
               >
                 <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
                 <XAxis
@@ -136,18 +136,20 @@ export function LeadTimeDistributionPanel() {
                   label={{
                     value: "Rentang lead_time (hari)",
                     position: "insideBottom",
-                    offset: -15,
+                    offset: -16,
                     style: { fontSize: 11 },
                   }}
                 />
                 <YAxis
+                  width={68}
                   tick={{ fontSize: 11 }}
                   tickFormatter={(v: number) => formatInt(v)}
                   label={{
                     value: "Frekuensi",
                     angle: -90,
                     position: "insideLeft",
-                    style: { fontSize: 11 },
+                    dx: -12,
+                    style: { fontSize: 11, textAnchor: "middle" },
                   }}
                 />
                 <Tooltip
