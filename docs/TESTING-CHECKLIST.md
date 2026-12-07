@@ -1,13 +1,13 @@
 # Testing Checklist Terpusat — Hotel Booking Cancellation Analyzer
 
-Dokumen ini adalah lembar kerja (*checklist*) pengujian end-to-end terpusat untuk seluruh fitur aplikasi **Hotel Booking Cancellation Analyzer** (v1.1). Seluruh skenario disusun agar dapat dijalankan oleh anggota kelompok secara praktis melalui browser dan Developer Tools tanpa perlu membaca kode sumber.
+Dokumen ini adalah lembar kerja (*checklist*) pengujian end-to-end terpusat untuk seluruh fitur aplikasi **Hotel Booking Cancellation Analyzer** (v1.2). Seluruh skenario disusun agar dapat dijalankan oleh anggota kelompok secara praktis melalui browser dan Developer Tools tanpa perlu membaca kode sumber.
 
 ---
 
 ## A. Informasi Pengujian
 
-- **Nama Aplikasi:** Hotel Booking Cancellation Analyzer (v1.1)
-- **Tujuan Checklist:** Memverifikasi kesiapan environment, fungsionalitas 5 halaman antarmuka, konsistensi angka statistik terhadap baseline proyek, penanganan error/edge cases, responsivitas layar, dan integrasi 10 endpoint API.
+- **Nama Aplikasi:** Hotel Booking Cancellation Analyzer (v1.2)
+- **Tujuan Checklist:** Memverifikasi kesiapan environment, fungsionalitas 8 halaman antarmuka (6 menu sidebar + 2 route teknis via URL langsung), ekspor Excel/PDF, konsistensi angka statistik terhadap baseline proyek, penanganan error/edge cases, responsivitas layar, dan integrasi 13 endpoint API.
 - **Ruang Lingkup:** Pengujian manual UI (`http://localhost:3000`), verifikasi API (`http://127.0.0.1:8000`), serta pencatatan temuan sebelum presentasi.
 - **Panduan Referensi:** Gunakan [00 — Panduan Umum Pengujian Aplikasi](./panduan-pengujian/00-panduan-pengujian.md) beserta panduan individual `01`–`07` sebagai petunjuk langkah detail.
 
@@ -124,11 +124,11 @@ Verifikasi angka UI terhadap baseline resmi proyek pada kondisi **tanpa filter**
 | :-: | :--- | :--- | :---: | :--- | :--- |
 | `RES-01` | **Desktop (`1440×900`)** | Sidebar persisten tampil di kiri; `FilterBar` 6 kolom, grafik, dan tabel tampil tanpa *horizontal overflow*. | `Belum Diuji` | — | — |
 | `RES-02` | **Tablet (`768×1024`)** | Halaman dapat digunakan; periksa apakah `TabsList` di `/eksplorasi-dataset` mengalami *clipping* ringan / scrollbar horizontal. | `Belum Diuji` | — | Temuan minor teridentifikasi pada `10.5.0.1`. |
-| `RES-03` | **Mobile (`390×844`)** | Sidebar tergantikan tombol `"Buka menu navigasi"` (*Sheet drawer* buka/tutup lancar), `FilterBar` tersusun vertikal, tab & tabel terbaca. | `Belum Diuji` | — | — |
+| `RES-03` | **Mobile (`390×844`)** | Sidebar tergantikan tombol `"Buka menu navigasi"` (*Sheet drawer* buka/tutup lancar), `FilterBar` tersusun ringkas 2 kolom, Hero `/tentang` terpusat rapi, tab & tabel terbaca. | `Belum Diuji` | — | — |
 
 ---
 
-## H. API dan Integration Smoke Test (10 Endpoint)
+## H. API dan Integration Smoke Test (13 Endpoint)
 
 Verifikasi melalui tab *Network* browser atau akses langsung URL API sesuai [10 — Kontrak API](./10-API-contract.md):
 
@@ -144,12 +144,15 @@ Verifikasi melalui tab *Network* browser atau akses langsung URL API sesuai [10 
 | `API-08` | `GET /api/v1/dataset` | Dipanggil langsung oleh `/eksplorasi-dataset` (Tab 1). | HTTP `200`, mengembalikan `25` item per halaman & `total_pages`. | `Belum Diuji` | — | — |
 | `API-09` | `GET /api/v1/dataset/metadata` | Dipanggil langsung oleh `/eksplorasi-dataset` (Tab 2). | HTTP `200`, mengembalikan `32` kolom & `anomalies`. | `Belum Diuji` | — | — |
 | `API-10` | `GET /api/v1/sensitivity/duplicates` | Dipanggil langsung oleh `/uji-hipotesis` (Tab 2). | HTTP `200`, mengembalikan `full_dataset`, `deduplicated_temporary`, `differences`. | `Belum Diuji` | — | — |
+| `API-11` | `GET /api/v1/insights` | Dipanggil langsung oleh `/insight` dan ringkasan `/` (Mode Sederhana). | HTTP `200`, mengembalikan daftar kartu insight dari dataset penuh. | `Belum Diuji` | — | — |
+| `API-12` | `POST /api/v1/risk-calculator` | Dipanggil oleh `/kalkulator-risiko` saat tombol hitung diklik. | HTTP `200`, mengembalikan `proportion`, `wilson_ci`, `risk_badge`; HTTP `400` jika input tidak valid. | `Belum Diuji` | — | — |
+| `API-13` | `GET /api/v1/export/{report}` | Dipanggil tombol *Unduh Excel / PDF* di 7 halaman analisis. | HTTP `200`, header `Content-Disposition: attachment`, file valid `.xlsx` (`PK`) atau `.pdf` (`%PDF`). | `Belum Diuji` | — | — |
 
 ---
 
 ## I. Test Summary dan Sign-Off
 
-Total skenario pada checklist ini: **`57` skenario** (`6 PRE` + `13 FUN` + `20 STA` + `5 ERR` + `3 RES` + `10 API`).
+Total skenario pada checklist ini: **`60` skenario** (`6 PRE` + `13 FUN` + `20 STA` + `5 ERR` + `3 RES` + `13 API`).
 
 | Kategori | Total Skenario | `PASS` | `FAIL` | `BLOCKED` | `NOT APPLICABLE` | `Belum Diuji` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -158,8 +161,8 @@ Total skenario pada checklist ini: **`57` skenario** (`6 PRE` + `13 FUN` + `20 S
 | **E. Statistical (`STA`)** | `20` | `0` | `0` | `0` | `0` | `20` |
 | **F. Error & Edge (`ERR`)** | `5` | `0` | `0` | `0` | `0` | `5` |
 | **G. Responsive (`RES`)** | `3` | `0` | `0` | `0` | `0` | `3` |
-| **H. API Smoke (`API`)** | `10` | `0` | `0` | `0` | `0` | `10` |
-| **TOTAL** | **`57`** | **`0`** | **`0`** | **`0`** | **`0`** | **`57`** |
+| **H. API Smoke (`API`)** | `13` | `0` | `0` | `0` | `0` | `13` |
+| **TOTAL** | **`60`** | **`0`** | **`0`** | **`0`** | **`0`** | **`60`** |
 
 **Catatan & Bukti Tambahan Penguji:**
 > `______________________________________________________________________`

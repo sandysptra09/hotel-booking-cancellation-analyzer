@@ -25,6 +25,10 @@ FastAPI Backend
   |
   +--> Dataset Metadata / Pagination
   |
+  +--> Insights & Risk Calculator
+  |
+  +--> Report Builders & Export (Excel .xlsx / PDF A4)
+  |
   v
 CSV Dataset (read-only input)
 ```
@@ -49,6 +53,7 @@ CSV Dataset (read-only input)
 - NumPy
 - SciPy
 - Statsmodels
+- OpenPyXL, ReportLab, lxml (ekspor laporan Excel `.xlsx` & PDF A4)
 
 ### Kualitas (*Quality*)
 - Pytest
@@ -90,12 +95,13 @@ hotel-booking-cancellation-analyzer/
 │   └── papers/
 │       └── hotel-booking-demand-datasets.pdf
 ├── frontend/
+│   ├── public/                # logo.png & team/ (foto dosen dan anggota kelompok)
 │   ├── src/
-│   │   ├── app/               # 5 halaman rute Next.js App Router
-│   │   ├── components/        # ui/ (shadcn/ui), layout/, shared/
-│   │   ├── contexts/          # FilterContext
-│   │   ├── features/          # overview, probability, hypothesis, lead-time, dataset
-│   │   ├── lib/               # api/client.ts, schemas/api.ts, utils/
+│   │   ├── app/               # 8 halaman rute Next.js App Router + icon.png + metadata per halaman
+│   │   ├── components/        # ui/ (shadcn/ui), layout/, shared/ (termasuk export-buttons & app-logo)
+│   │   ├── contexts/          # FilterContext & UIModeContext (Mode Sederhana / Statistik)
+│   │   ├── features/          # overview, insights, risk, lead-time, dataset, probability, hypothesis, about
+│   │   ├── lib/               # api/client.ts, api/extra-client.ts, schemas/, utils/
 │   │   ├── providers/         # QueryClientProvider
 │   │   └── types/             # Tipe TypeScript dari skema Zod
 │   └── package.json
@@ -104,14 +110,15 @@ hotel-booking-cancellation-analyzer/
     │   ├── main.py            # Entrypoint FastAPI, CORS, lifespan, error handlers
     │   ├── api/
     │   │   ├── dependencies.py
-    │   │   └── v1/            # router, overview, probability, hypothesis, distributions, dataset, sensitivity
+    │   │   └── v1/            # router, overview, insights, risk, probability, hypothesis, distributions, dataset, sensitivity, export
     │   ├── core/              # config.py, formatting.py
     │   ├── data/              # loader.py (CSV loader/validator)
+    │   ├── reports/           # builders.py & render.py (ekspor Excel .xlsx & PDF A4)
     │   ├── schemas/           # responses.py (Pydantic v2)
     │   └── services/          # filters, descriptive, probability, hypothesis, sensitivity
     ├── data/                  # Artefak data lokal (raw/ read-only, processed/, reports/)
     ├── scripts/               # Skrip EDA & validasi independen
-    ├── tests/                 # Unit & integration tests (30 tests)
+    ├── tests/                 # Unit & integration tests (50 tests)
     ├── requirements.txt
     └── pyproject.toml
 ```
@@ -124,7 +131,8 @@ hotel-booking-cancellation-analyzer/
 - `services/probability.py`: proporsi empiris dan Wilson *confidence interval*
 - `services/hypothesis.py`: perhitungan chi-square (beserta fallback Fisher/Monte Carlo) dan Mann–Whitney U
 - `services/sensitivity.py`: perbandingan sensitivitas duplikasi (*full dataset* vs *deduplicated temporary*)
-- `api/v1/`: route HTTP dan pengkabelan dependensi
+- `api/v1/`: route HTTP (termasuk `insights`, `risk`, dan `export`) dan pengkabelan dependensi
+- `reports/`: pembangun struktur laporan (`builders.py`) yang memanggil handler API yang sama dan perender Excel/PDF (`render.py`)
 - `schemas/responses.py`: model respons Pydantic v2
 - `core/`: pengaturan (`config.py`) dan pemformatan *p-value* anti-underflow (`formatting.py`)
 

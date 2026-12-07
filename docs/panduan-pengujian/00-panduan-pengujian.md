@@ -37,17 +37,20 @@ Dalam proyek ini, pengujian mencakup dua dimensi yang saling melengkapi:
   - `1` = reservasi **dibatalkan** (*canceled*) — **44.224** baris (**37,04%**).
   - `0` = reservasi **tidak dibatalkan** (*not canceled*) — **75.166** baris (**62,96%**).
 
-### Lima Halaman Aplikasi (Route Aktual)
+### Delapan Halaman Aplikasi (Route Aktual)
 
-Aplikasi memiliki tepat **5 halaman (route)** utama pada antarmuka pengguna:
+Aplikasi memiliki **8 halaman (route)** yang mendukung **toggle Mode Sederhana / Mode Statistik** serta tombol **Unduh Excel (`.xlsx`) & PDF (`.pdf`)** dari backend:
 
-| No | Route | Nama Halaman di UI | Ringkasan Fungsi Utama |
-| :-: | :--- | :--- | :--- |
-| 1 | `/` | **Ringkasan Dashboard** | Empat kartu KPI utama, grafik batang & tabel distribusi pembatalan per hotel, cakupan tanggal kedatangan, dan indikator anomali dataset. |
-| 2 | `/probabilitas` | **Analisis Probabilitas** | Probabilitas pembatalan empiris keseluruhan & per kategori (`hotel`, `customer_type`, `deposit_type`, `market_segment`). **Fitur Wilson *Confidence Interval* (`90%`, `95%`, `99%`) terintegrasi langsung pada halaman ini** (bukan halaman terpisah). |
-| 3 | `/uji-hipotesis` | **Uji Hipotesis** | Memiliki 2 tab: (1) **Uji Independensi Chi-Square** (*Pearson*, *Fisher's Exact Test*, *Monte Carlo Chi-Square*, dan *Cramér's V*), serta (2) **Analisis Sensitivitas Duplikasi** (`119.390` baris penuh vs `87.396` baris terdeduplikasi sementara) yang terintegrasi pada halaman ini. |
-| 4 | `/analisis-lead-time` | **Analisis Lead Time** | Statistik deskriptif (`ddof=1`) dan histogram interaktif `lead_time` (`10`/`20`/`30`/`50` bin), diikuti uji non-parametrik **Mann–Whitney U** dan *rank-biserial correlation*. |
-| 5 | `/eksplorasi-dataset` | **Eksplorasi Dataset** | Memiliki 2 tab: (1) **Pratinjau Data Terpaginasi** (`25` baris per halaman), serta (2) **Skema, Missingness & Kualitas Data** (32 kolom, *missing values*, anomali, penandaan *leakage*, dan manifest). |
+| No | Route | Nama Halaman di UI | Sidebar | Ringkasan Fungsi Utama |
+| :-: | :--- | :--- | :---: | :--- |
+| 1 | `/` | **Ringkasan Dashboard** | Ya | Mode Sederhana (*dot grid* per 100 booking & kesimpulan) dan Mode Statistik (4 kartu KPI, grafik batang hotel, rentang tanggal, dan anomali dataset). |
+| 2 | `/insight` | **Insight Utama** | Ya | Kartu temuan utama dalam bahasa non-teknis dari dataset lengkap (`FilterBar` disembunyikan). |
+| 3 | `/kalkulator-risiko` | **Kalkulator Risiko** | Ya | Simulasi peluang pembatalan empiris (`P(batal)`, Wilson CI 95%, tingkat risiko) untuk profil booking terpilih (`FilterBar` disembunyikan). |
+| 4 | `/analisis-lead-time` | **Analisis Lead Time** | Ya | Statistik deskriptif (`ddof=1`), histogram interaktif `lead_time` + catatan interpretasi, dan uji non-parametrik **Mann–Whitney U**. |
+| 5 | `/eksplorasi-dataset` | **Eksplorasi Dataset** | Ya | Pratinjau data terpaginasi (`25` baris/halaman), profil 32 kolom, *missing values*, penandaan *leakage*, dan ekspor Excel bebas kolom *leakage*. |
+| 6 | `/tentang` | **Tentang & Tim** | Ya | Profil Kelompok *Antek antek Mahesa (RPL 5A)*, dosen pengampu *Dr. Muh. Asriadi AM, S.Pd., M.Pd.*, foto & role tim, serta hak cipta (`FilterBar` disembunyikan). |
+| 7 | `/probabilitas` | **Analisis Probabilitas** | Tidak *(URL langsung)* | Probabilitas pembatalan empiris keseluruhan & per kategori beserta **Wilson *Confidence Interval*** (`90%`, `95%`, `99%`). |
+| 8 | `/uji-hipotesis` | **Uji Hipotesis** | Tidak *(URL langsung)* | Tab **Uji Independensi Chi-Square** (*Pearson*, *Fisher*, *Monte Carlo*, *Cramér's V*) dan tab **Analisis Sensitivitas Duplikasi** (`119.390` vs `87.396` baris). |
 
 ---
 
