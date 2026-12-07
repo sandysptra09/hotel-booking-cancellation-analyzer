@@ -1,6 +1,6 @@
 # Backend — Hotel Booking Cancellation Analyzer
 
-Backend FastAPI yang menyediakan perhitungan statistik, *shared filtering*, metadata dataset, dan eksplorasi dataset terpaginasi dari dataset CSV yang bersifat *read-only*.
+Backend FastAPI yang menyediakan perhitungan statistik, *shared filtering*, insight ringkas, kalkulator risiko, metadata dataset, eksplorasi dataset terpaginasi, serta ekspor laporan **Excel (`.xlsx`) & PDF (`.pdf`)** (`app/reports/` dengan `openpyxl`, `reportlab`, dan `lxml`) dari dataset CSV yang bersifat *read-only*.
 
 ## Prasyarat
 
@@ -67,4 +67,4 @@ pytest -v
 ## Dokumentasi Terkait
 
 - [README Utama Proyek](../README.md) — Gambaran umum sistem, cara menjalankan frontend dan backend, serta navigasi dokumentasi.
-- [Kontrak API (v1.1)](../docs/10-API-contract.md) — Spesifikasi lengkap seluruh 10 endpoint, parameter query, matriks filter, dan skema respons.
+- [Kontrak API (v1.2)](../docs/10-API-contract.md) — Spesifikasi lengkap seluruh 13 endpoint (termasuk `insights`, `risk-calculator`, dan `export/{report}`), parameter query, matriks filter, dan skema respons.

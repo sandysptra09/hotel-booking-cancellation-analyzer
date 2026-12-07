@@ -1,4 +1,4 @@
-# 10 — Kontrak API (v1.1)
+# 10 — Kontrak API (v1.2)
 
 Base path: `/api/v1`
 
@@ -29,12 +29,15 @@ Hanya ekspos filter yang didukung oleh analisis tertentu. Tolak nilai tidak vali
 | `GET /dataset` | Yes | Yes | Yes | Yes | Yes | Yes | Mendukung seluruh filter untuk pratinjau terpaginasi |
 | `GET /dataset/metadata` | **No** | **No** | **No** | **No** | **No** | **No** | Mengembalikan profil dataset penuh yang tervalidasi |
 | `GET /sensitivity/duplicates` | **No** | **No** | **No** | **No** | **No** | **No** | Membandingkan dataset penuh vs salinan tanpa duplikat persis sementara |
+| `GET /insights` | **No** | **No** | **No** | **No** | **No** | **No** | Selalu dihitung dari dataset penuh tervalidasi |
+| `POST /risk-calculator` | Body | **No** | **No** | Body | Body | Body (`lead_time` ±30) | Menerima profil booking melalui JSON body |
+| `GET /export/{report}` | Yes | Sesuai laporan | Yes | Yes | Yes | Yes | Mengabaikan `is_canceled` pada laporan komparatif & mencatatnya di metodologi |
 
 *Catatan UI*: Jika pengguna memilih filter `is_canceled` pada filter bersama, frontend **tidak boleh** mengirim parameter `is_canceled` ke endpoint yang bertanda **No** dan wajib menampilkan keterangan populasi aktif dalam Bahasa Indonesia.
 
 ## 2. Endpoints
 
-Selain `GET /health` pada root service (*health check* di luar prefix `/api/v1`), berikut seluruh 9 endpoint analitik di bawah `/api/v1`:
+Selain `GET /health` pada root service (*health check* di luar prefix `/api/v1`), berikut seluruh 12 endpoint analitik & laporan di bawah `/api/v1`:
 
 | Method | Endpoint | Tujuan |
 |---|---|---|
@@ -47,6 +50,9 @@ Selain `GET /health` pada root service (*health check* di luar prefix `/api/v1`)
 | GET | `/dataset` | Pratinjau data terfilter dan terpaginasi |
 | GET | `/dataset/metadata` | Skema, *missingness*, duplikasi, dan validasi |
 | GET | `/sensitivity/duplicates` | Perbandingan sensitivitas duplikasi (penuh vs terdeduplikasi sementara) |
+| GET | `/insights` | Ringkasan temuan utama (*plain-language insights*) dari dataset lengkap |
+| POST | `/risk-calculator` | Estimasi peluang pembatalan empiris & Wilson CI 95% untuk profil booking |
+| GET | `/export/{report}` | Unduh laporan analisis dalam format Excel (`xlsx`) atau PDF (`pdf`) |
 
 ### 2.1 Parameter Query Spesifik Endpoint dan Default
 
@@ -236,7 +242,7 @@ Struktur konseptual respons `GET /api/v1/sensitivity/duplicates` (nilai ilustrat
 Gunakan OpenAPI/Swagger UI yang dihasilkan FastAPI. Dokumentasikan makna parameter, nilai yang diizinkan, perilaku data yang hilang (*missing-data*), dan catatan kehati-hatian statistik (*statistical caveats*).
 
 ## 7. Ekspor Laporan (Excel/PDF)
-`GET /export/{report}?format=xlsx|pdf` mengembalikan file unduhan (`Content-Disposition: attachment`), bukan JSON. Nilai `report`: `ringkasan`, `insight`, `probabilitas`, `uji-hipotesis`, `analisis-lead-time`, `kalkulator-risiko`, `eksplorasi-dataset`.
+`GET /api/v1/export/{report}?format=xlsx|pdf` mengembalikan file unduhan (`Content-Disposition: attachment`), bukan JSON. Nilai `report`: `ringkasan`, `insight`, `probabilitas`, `uji-hipotesis`, `analisis-lead-time`, `kalkulator-risiko`, `eksplorasi-dataset`.
 
 - Laporan dibangun dengan memanggil fungsi endpoint yang sama dengan dashboard, jadi angkanya identik dengan tampilan layar. Modul `app/reports/` hanya menyusun, memberi label, dan memformat hasil.
 - Filter bersama diterima seperti endpoint lain. Laporan yang membandingkan dua kelas outcome (`probabilitas`, `uji-hipotesis`, uji Mann-Whitney pada `analisis-lead-time`) mengabaikan `is_canceled` dan mencatatnya di bagian catatan metodologi.
