@@ -8,6 +8,12 @@ Aplikasi analisis statistik interaktif untuk mengeksplorasi pola pembatalan rese
 - **Dosen Pengampu:** Dr. Muh. Asriadi AM, S.Pd., M.Pd.
 - **Anggota:** Mahesa Syawal Abdurahman (`2403372`), Ihsan Fathin M (`2401413`), Sandy Saputra (`2401446`)
 
+### Akses Live (Produksi)
+- **Aplikasi Web (Vercel):** https://hotel-booking-cancellation-analyzer.vercel.app
+- **Backend API (Render):** https://hotel-booking-analyzer-api.onrender.com ([Health Check](https://hotel-booking-analyzer-api.onrender.com/health) | [Swagger Docs](https://hotel-booking-analyzer-api.onrender.com/docs))
+
+> **Catatan *Cold Start*:** Backend di-host menggunakan *Render Free tier* yang menidurkan container setelah 15 menit tidak aktif. Apabila aplikasi baru dibuka setelah jeda lama, permintaan pertama memerlukan waktu ~30–50 detik untuk proses *warm-up*, lalu kembali responsif.
+
 ---
 
 ## 1. Latar Belakang & Tujuan Aplikasi
@@ -85,13 +91,15 @@ hotel-booking-cancellation-analyzer/
 │   │   ├── schemas/responses.py   # Pydantic response models
 │   │   ├── data/loader.py         # CSV loader & schema validator
 │   │   └── services/              # filters, descriptive, probability, hypothesis, sensitivity
+│   ├── Dockerfile                 # Container Python 3.14-slim untuk deployment produksi (Render)
+│   ├── .dockerignore
 │   ├── data/                      # raw/ (read-only), processed/, reports/
 │   ├── scripts/                   # EDA & independent validation scripts
 │   └── tests/                     # 50 unit & API integration tests (termasuk ekspor Excel/PDF)
 └── frontend/
     ├── public/                    # logo.png & team/ (foto dosen dan anggota kelompok)
     └── src/
-        ├── app/                   # 8 halaman route (App Router) + icon.png + metadata per halaman
+        ├── app/                   # 8 halaman route + not-found.tsx, error.tsx, global-error.tsx + icon.png + metadata per halaman
         ├── features/              # Modul fitur (overview, insights, risk, lead-time, dataset, probability, hypothesis, about)
         ├── components/            # ui/ (shadcn/ui), layout/, shared/ (termasuk export-buttons & app-logo)
         ├── lib/                   # api/client.ts, schemas/, utils/
@@ -177,6 +185,14 @@ Variabel environment (`frontend/.env.example`):
 - **Frontend menampilkan *network error* / gagal mengambil data:** Pastikan Terminal 1 (Uvicorn) sedang aktif di port `8000`, `frontend/.env.local` sudah disalin dari `.env.example`, dan `CORS_ORIGINS` di `backend/.env` berisi `http://localhost:3000`.
 - **Gagal membuat venv atau menginstal `requirements.txt`:** Pastikan versi Python yang aktif adalah `>= 3.14` (`python3 --version` atau `py -3.14 --version`).
 - **Port `8000` atau `3000` sudah dipakai:** Hentikan proses lama yang masih menggunakan port tersebut sebelum menyalakan server kembali.
+
+### Deployment Produksi (Vercel + Render)
+- **Backend (Render — Web Service / Docker):**
+  - Branch: `master`, Root Directory: `backend/`, Runtime: `Docker` (`backend/Dockerfile`, Python `3.14-slim`).
+  - Environment Variable: `CORS_ORIGINS=https://hotel-booking-cancellation-analyzer.vercel.app,http://localhost:3000`.
+- **Frontend (Vercel — Next.js):**
+  - Branch: `master`, Root Directory: `frontend/`, Framework: `Next.js`.
+  - Environment Variable: `NEXT_PUBLIC_API_BASE_URL=https://hotel-booking-analyzer-api.onrender.com`.
 
 ---
 
