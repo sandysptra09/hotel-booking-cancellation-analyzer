@@ -155,7 +155,7 @@ export function FilterBar() {
 
           {/* Panel filter lanjutan (dilipat) */}
           {expanded && (
-            <div className="mt-3.5 pt-3.5 border-t grid grid-cols-2 gap-3 lg:grid-cols-5">
+            <div className="mt-3.5 pt-3.5 border-t grid grid-cols-2 items-end gap-3 lg:grid-cols-5">
               <div className="space-y-1">
                 <span className="block text-xs font-medium">Status Pembatalan</span>
                 <Select
@@ -341,7 +341,7 @@ export function FilterBar() {
           </Button>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-6">
+        <div className="grid grid-cols-2 items-end gap-3 lg:grid-cols-6">
           <div className="space-y-1">
             <span id="filter-hotel-label" className="block text-xs font-medium">
               Jenis Hotel (<code>hotel</code>)
