@@ -11,6 +11,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { InfoTooltip } from "@/components/shared/info-tooltip";
 import {
   CHART_TOOLTIP_STYLE,
   KpiCard,
@@ -65,16 +66,19 @@ export function LeadTimeDistributionPanel() {
           value={`${formatDecimal(numSummary?.mean as number, 2)} hari`}
           subtitle={`SD (ddof=1): ${formatDecimal(numSummary?.std as number, 2)} hari`}
           icon={<Clock className="h-4 w-4 text-primary" aria-hidden="true" />}
+          tooltip="Rata-rata jarak hari dari pesan sampai check-in. Karena ada sebagian kecil booking yang dipesan sangat jauh hari (hingga 737 hari), angka rata-rata mudah ikut tertarik naik."
         />
         <KpiCard
           title="Median lead_time"
           value={`${formatDecimal(numSummary?.median as number, 1)} hari`}
           subtitle={`IQR: ${formatDecimal(numSummary?.iqr as number, 1)} hari`}
+          tooltip="Nilai tengah jarak waktu pesan (separuh booking lebih cepat dari ini, separuhnya lebih lama). Lebih mewakili mayoritas tamu saat data miring. IQR adalah lebar rentang setengah data di tengah."
         />
         <KpiCard
           title="Kuartil (Q1 – Q3)"
           value={`${formatDecimal(numSummary?.q1 as number, 1)} – ${formatDecimal(numSummary?.q3 as number, 1)}`}
           subtitle="Persentil ke-25 hingga ke-75 (hari)"
+          tooltip="Rentang waktu pesan dari 50% tamu di bagian tengah (setelah 25% tercepat dan 25% terlama disisihkan), sehingga menggambarkan kebiasaan umum tanpa terpengaruh angka ekstrem."
         />
         <KpiCard
           title="Rentang (Min – Maks)"
@@ -95,8 +99,12 @@ export function LeadTimeDistributionPanel() {
             </CardDescription>
           </div>
           <div className="flex items-center gap-2">
-            <span id="bins-select-label" className="text-xs font-medium whitespace-nowrap">
-              Jumlah Bin:
+            <span id="bins-select-label" className="inline-flex items-center gap-1 text-xs font-medium whitespace-nowrap">
+              <span>Jumlah Bin:</span>
+              <InfoTooltip
+                label="Penjelasan Jumlah Bin"
+                content="Jumlah batang pada grafik histogram. Mengubah ini hanya memperhalus tampilan grafik, tidak mengubah angka statistik maupun hasil uji."
+              />
             </span>
             <Select
               value={String(bins)}

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { InfoTooltip } from "@/components/shared/info-tooltip";
 import { MethodologyNote } from "@/components/shared/page-header";
 import { PValueDisplay } from "@/components/shared/p-value-display";
 import { EmptyState, ErrorState, LoadingState } from "@/components/shared/states";
@@ -59,8 +60,12 @@ export function MannWhitneyPanel() {
           </CardDescription>
         </div>
         <div className="flex items-center gap-2">
-          <span id="mw-alt-label" className="text-xs font-medium whitespace-nowrap">
-            Arah Uji:
+          <span id="mw-alt-label" className="inline-flex items-center gap-1 text-xs font-medium whitespace-nowrap">
+            <span>Arah Uji:</span>
+            <InfoTooltip
+              label="Penjelasan Arah Uji"
+              content="Pilihan arah pengujian: Two-sided melihat apakah kedua kelompok berbeda (bawaan). Greater menguji apakah booking batal dipesan lebih awal. Less sebaliknya."
+            />
           </span>
           <Select
             items={ALTERNATIVE_ITEMS}
@@ -95,15 +100,25 @@ export function MannWhitneyPanel() {
           <>
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
               <div className="rounded-lg border p-3 space-y-1">
-                <p className="text-xs text-muted-foreground">Statistik U</p>
+                <p className="flex items-center gap-1 text-xs text-muted-foreground">
+                  <span>Statistik U</span>
+                  <InfoTooltip
+                    label="Penjelasan Statistik U"
+                    content="Angka hasil perbandingan urutan waktu pesan antara booking batal dan tidak batal. Dipakai sebagai pengganti uji-t karena sebaran data miring dan tidak normal."
+                  />
+                </p>
                 <p className="text-lg font-bold tabular-nums">{formatInt(mw.u_statistic)}</p>
                 <p className="text-xs text-muted-foreground">
                   Metode: <code>{mw.method}</code> | Ties: {mw.has_ties ? "Ya" : "Tidak"}
                 </p>
               </div>
               <div className="rounded-lg border p-3 space-y-1">
-                <p className="text-xs text-muted-foreground">
-                  p-value (α = {formatDecimal(mw.alpha, 2)})
+                <p className="flex items-center gap-1 text-xs text-muted-foreground">
+                  <span>p-value (α = {formatDecimal(mw.alpha, 2)})</span>
+                  <InfoTooltip
+                    label="Penjelasan p-value"
+                    content="Ukuran seberapa kuat bukti bahwa perbedaan ini bukan kebetulan. Jika nilainya di bawah 0,05, perbedaannya dianggap nyata secara statistik."
+                  />
                 </p>
                 <PValueDisplay
                   pValue={mw.p_value}
@@ -113,8 +128,12 @@ export function MannWhitneyPanel() {
                 />
               </div>
               <div className="rounded-lg border p-3 space-y-1">
-                <p className="text-xs text-muted-foreground">
-                  Effect Size (Rank-Biserial r)
+                <p className="flex items-center gap-1 text-xs text-muted-foreground">
+                  <span>Effect Size (Rank-Biserial r)</span>
+                  <InfoTooltip
+                    label="Penjelasan Rank-Biserial"
+                    content="Mengukur seberapa besar perbedaan waktu pesan (skala −1 sampai +1). Makin jauh dari 0, makin besar bedanya: <0,1 sangat lemah, 0,1–0,3 lemah, 0,3–0,5 sedang, ≥0,5 kuat."
+                  />
                 </p>
                 <p className="text-lg font-bold tabular-nums">{formatDecimal(mw.effect_size, 4)}</p>
                 <p className="text-xs text-muted-foreground">
@@ -122,7 +141,13 @@ export function MannWhitneyPanel() {
                 </p>
               </div>
               <div className="rounded-lg border p-3 space-y-1">
-                <p className="text-xs text-muted-foreground">Keputusan terhadap H0</p>
+                <p className="flex items-center gap-1 text-xs text-muted-foreground">
+                  <span>Keputusan terhadap H0</span>
+                  <InfoTooltip
+                    label="Penjelasan Keputusan H0"
+                    content="Kesimpulan akhir uji: 'Tolak H0' berarti pola waktu pesan antara booking batal dan tidak batal berbeda nyata. Tetap dibaca sebagai hubungan/asosiasi, bukan sebab-akibat."
+                  />
+                </p>
                 <Badge
                   variant={mw.decision === "reject H0" ? "default" : "secondary"}
                 >

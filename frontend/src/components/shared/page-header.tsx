@@ -1,5 +1,6 @@
 import React from "react";
 import { BookOpen } from "lucide-react";
+import { InfoTooltip } from "@/components/shared/info-tooltip";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -57,17 +58,20 @@ export function KpiCard({
   value,
   subtitle,
   icon,
+  tooltip,
 }: {
   title: string;
   value: string;
   subtitle?: string;
   icon?: React.ReactNode;
+  tooltip?: string;
 }) {
   return (
     <Card className="hover:shadow-md transition-shadow duration-200">
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-        <CardTitle className="text-sm font-medium text-muted-foreground">
-          {title}
+        <CardTitle className="flex items-center gap-1.5 text-sm font-medium text-muted-foreground">
+          <span>{title}</span>
+          {tooltip && <InfoTooltip content={tooltip} label={`Penjelasan ${title}`} />}
         </CardTitle>
         {icon && (
           <div className="rounded-lg bg-muted p-1.5 text-foreground shrink-0">
