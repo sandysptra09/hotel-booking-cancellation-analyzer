@@ -104,7 +104,7 @@ export function MannWhitneyPanel() {
                   <span>Statistik U</span>
                   <InfoTooltip
                     label="Penjelasan Statistik U"
-                    content="Angka hasil perbandingan urutan waktu pesan antara booking batal dan tidak batal. Dipakai sebagai pengganti uji-t karena sebaran data miring dan tidak normal."
+                    content="Hasil perbandingan urutan waktu pesan antar pasangan booking batal vs tidak batal (pengganti uji-t karena data miring). Metode asymptotic dipakai karena sampel besar dan Ties: Ya berarti ada banyak jumlah hari yang kembar."
                   />
                 </p>
                 <p className="text-lg font-bold tabular-nums">{formatInt(mw.u_statistic)}</p>
