@@ -51,8 +51,12 @@ export function MannWhitneyPanel() {
     <Card>
       <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <CardTitle className="text-base">
-            Uji Non-Parametrik Mann–Whitney U (lead_time menurut is_canceled)
+          <CardTitle className="flex items-center gap-1.5 text-base">
+            <span>Uji Non-Parametrik Mann–Whitney U (lead_time menurut is_canceled)</span>
+            <InfoTooltip
+              label="Penjelasan Uji Mann-Whitney U"
+              content="Uji statistik non-parametrik untuk membandingkan dua kelompok terpisah (booking batal vs tidak batal) berdasarkan urutan peringkatnya. Dipakai sebagai pengganti uji-t saat sebaran data miring dan tidak berdistribusi normal."
+            />
           </CardTitle>
           <CardDescription>
             H0: Distribusi lead_time sama antara reservasi dibatalkan dan tidak
