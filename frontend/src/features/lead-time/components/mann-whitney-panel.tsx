@@ -197,10 +197,34 @@ export function MannWhitneyPanel() {
             </Table>
 
             <MethodologyNote title="Catatan Interpretasi Mann–Whitney U">
-              Uji Mann–Whitney U mengevaluasi perbedaan distribusi peringkat antara kedua
-              kelompok; uji ini bukan merupakan uji perbedaan median secara otomatis
-              kecuali bentuk distribusi kedua kelompok sebanding.{" "}
-              {mw.effect_size_definition} {mw.multiple_testing_note}
+              <ul className="list-disc pl-4 space-y-1">
+                <li>
+                  <strong>Yang diuji:</strong> Mann–Whitney U membandingkan{" "}
+                  <strong>distribusi peringkat</strong> waktu pesan kedua kelompok (bukan langsung
+                  menguji median; median dan IQR ditampilkan sebagai ringkasan).
+                </li>
+                <li>
+                  <strong>Arti Rank-Biserial (r):</strong>{" "}
+                  {mw.effect_size >= 0 ? (
+                    <>
+                      Nilai positif ({formatDecimal(mw.effect_size, 4)}) berarti booking yang
+                      dibatalkan cenderung dipesan lebih jauh hari; makin jauh dari 0, makin kuat
+                      perbedaannya.
+                    </>
+                  ) : (
+                    <>
+                      Nilai negatif ({formatDecimal(mw.effect_size, 4)}) berarti booking yang
+                      dibatalkan cenderung dipesan lebih dekat hari-H; makin jauh dari 0, makin
+                      kuat perbedaannya.
+                    </>
+                  )}
+                </li>
+                <li>
+                  <strong>Batasan:</strong> Hasil bersifat{" "}
+                  <strong>asosiasi observasional</strong> (bukan bukti sebab-akibat), dan{" "}
+                  <em>p-value</em> belum dikoreksi untuk pengujian berganda.
+                </li>
+              </ul>
             </MethodologyNote>
           </>
         )}

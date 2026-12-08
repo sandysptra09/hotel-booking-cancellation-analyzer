@@ -174,26 +174,35 @@ export function LeadTimeDistributionPanel() {
           </div>
 
           <MethodologyNote title="Catatan Interpretasi Histogram Lead Time">
-            Sumbu mendatar (X) menunjukkan rentang waktu tunggu pemesanan sebelum tanggal
-            kedatangan (<code>lead_time</code> dalam hari) yang dibagi ke dalam {bins} kelas
-            (bin), sedangkan sumbu tegak (Y) menunjukkan jumlah reservasi pada tiap rentang.{" "}
-            {typeof numSummary?.mean === "number" &&
-            typeof numSummary?.median === "number" &&
-            numSummary.mean > numSummary.median ? (
-              <>
-                Karena rata-rata ({formatDecimal(numSummary.mean, 2)} hari) lebih besar dari
-                median ({formatDecimal(numSummary.median, 1)} hari), distribusi bersifat menceng
-                ke kanan (<em>right-skewed</em>): mayoritas reservasi dipesan dekat dengan tanggal
-                kedatangan, sementara sebagian kecil dipesan jauh hari sebelumnya. Oleh karena itu,
-                median dan IQR lebih representatif sebagai ukuran pemusatan dibanding mean.{" "}
-              </>
-            ) : (
-              <>
-                Rata-rata dan median menunjukkan pola sebaran pemesanan pada populasi filter aktif.{" "}
-              </>
-            )}
-            Mengubah <strong>Jumlah Bin</strong> hanya menyesuaikan tingkat ketelitian tampilan
-            histogram dan tidak memengaruhi nilai statistik deskriptif maupun uji Mann–Whitney U.
+            <ul className="list-disc pl-4 space-y-1">
+              <li>
+                <strong>Bentuk sebaran:</strong>{" "}
+                {typeof numSummary?.mean === "number" &&
+                typeof numSummary?.median === "number" &&
+                numSummary.mean > numSummary.median ? (
+                  <>
+                    Rata-rata ({formatDecimal(numSummary.mean, 2)} hari) lebih besar dari
+                    median ({formatDecimal(numSummary.median, 1)} hari), menandakan distribusi
+                    miring ke kanan (<em>right-skewed</em>) — mayoritas tamu pesan dekat hari-H,
+                    sebagian kecil pesan jauh hari sebelumnya.
+                  </>
+                ) : (
+                  <>
+                    Grafik menunjukkan pola sebaran jarak waktu pemesanan (dalam hari) pada
+                    populasi filter aktif.
+                  </>
+                )}
+              </li>
+              <li>
+                <strong>Ukuran utama:</strong> Median dan rentang Q1–Q3 lebih mewakili kebiasaan
+                umum dibanding rata-rata saat data miring.
+              </li>
+              <li>
+                <strong>Alasan uji di bawah:</strong> Karena sebaran tidak normal, perbandingan
+                booking batal vs tidak batal memakai uji non-parametrik{" "}
+                <strong>Mann–Whitney U</strong>, bukan uji-t.
+              </li>
+            </ul>
           </MethodologyNote>
         </CardContent>
       </Card>
