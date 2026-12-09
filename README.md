@@ -1,8 +1,8 @@
 # Hotel Booking Cancellation Analyzer
 
-**Project Documentation Package v1.2 (UAS Finalized — Kelompok Antek antek Mahesa, RPL 5A)**
+**Project Documentation Package v1.3 (Post-UAS Enhancement — Kelompok Antek antek Mahesa, RPL 5A)**
 
-Aplikasi analisis statistik interaktif untuk mengeksplorasi pola pembatalan reservasi hotel secara deskriptif dan inferensial menggunakan **Hotel Booking Demand Dataset**, dilengkapi **Mode Sederhana / Mode Statistik**, **Kalkulator Risiko**, **Ekspor Laporan Excel (`.xlsx`) & PDF (`.pdf`)**, serta halaman identitas tim.
+Aplikasi analisis statistik interaktif untuk mengeksplorasi pola pembatalan reservasi hotel secara deskriptif dan inferensial menggunakan **Hotel Booking Demand Dataset**, dilengkapi **Mode Sederhana / Mode Statistik**, **Kalkulator Risiko**, **Analisis Data Sendiri (Upload Dataset & Template Baku)**, **Ekspor Laporan Excel (`.xlsx`) & PDF (`.pdf`)**, serta halaman identitas tim.
 
 - **Kelompok:** Antek antek Mahesa — Kelas **RPL 5A** (Mata Kuliah **Probabilitas dan Statistika**)
 - **Dosen Pengampu:** Dr. Muh. Asriadi AM, S.Pd., M.Pd.
@@ -27,21 +27,22 @@ Industri perhotelan menghadapi ketidakpastian operasional akibat pembatalan rese
 
 ---
 
-## 2. Fitur Utama (8 Route Antarmuka Bahasa Indonesia)
+## 2. Fitur Utama (9 Route Antarmuka Bahasa Indonesia)
 
 Aplikasi mendukung **toggle Mode Sederhana (untuk manajemen hotel) & Mode Statistik (lengkap)** serta tombol **Unduh Excel (`.xlsx`) & PDF (`.pdf`)** yang dibangun langsung di backend.
 
-**Menu aktif pada sidebar (6 halaman):**
+**Menu aktif pada sidebar (7 halaman):**
 1. **Ringkasan Dashboard (`/`)**: Mode Sederhana (*dot grid* per 100 booking, kartu perbandingan hotel, grafik batang & kesimpulan otomatis) maupun Mode Statistik (kartu KPI lengkap, tabel breakdown hotel, cakupan tanggal kedatangan, dan indikator kualitas data).
 2. **Insight Utama (`/insight`)**: Kartu temuan paling menonjol dalam bahasa non-teknis yang dihitung langsung dari dataset lengkap oleh backend.
 3. **Kalkulator Risiko (`/kalkulator-risiko`)**: Simulasi peluang pembatalan empiris (`P(batal)`, Wilson 95% CI, dan kategori risiko) untuk satu profil reservasi (`hotel`, `lead_time` ±30 hari, `deposit_type`, `market_segment`).
-4. **Analisis Lead Time (`/analisis-lead-time`)**: Statistik deskriptif (`ddof=1`), histogram interaktif `lead_time` beserta catatan interpretasi, serta uji non-parametrik *Mann–Whitney U* (kuartil/IQR & *rank-biserial correlation*).
+4. **Analisis Lead Time (`/analisis-lead-time`)**: Statistik deskriptif (`ddof=1`), histogram interaktif `lead_time` beserta catatan interpretasi, *info tooltip* interaktif, serta uji non-parametrik *Mann–Whitney U* (kuartil/IQR & *rank-biserial correlation*).
 5. **Eksplorasi Dataset (`/eksplorasi-dataset`)**: Pratinjau baris terpaginasi (`25` baris/halaman), metadata 32 kolom, *missingness*, penandaan *outcome leakage*, serta ekspor Excel seluruh baris terfilter tanpa kolom *leakage*.
-6. **Tentang & Tim (`/tentang`)**: Halaman khusus identitas kelompok **Antek antek Mahesa (RPL 5A)**, profil & foto dosen pengampu dan anggota, hak cipta proyek, serta atribusi dataset.
+6. **Analisis Data Sendiri (`/upload-dataset`)**: Fitur *dataset menyesuaikan aplikasi* — menyediakan tombol unduh template baku 6 kolom (`.xlsx` & `.csv`) yang bebas dimodifikasi, lalu mengunggahnya kembali untuk analisis statistik otomatis (*stateless* di memori tanpa mengubah dataset utama).
+7. **Tentang & Tim (`/tentang`)**: Halaman khusus identitas kelompok **Antek antek Mahesa (RPL 5A)**, profil & foto dosen pengampu dan anggota, hak cipta proyek, serta atribusi dataset.
 
 **Route teknis tersembunyi dari sidebar (tetap dapat diakses langsung via URL):**
-7. **Analisis Probabilitas (`/probabilitas`)**: Probabilitas pembatalan empiris keseluruhan $\hat{P}(C)$ dan bersyarat $\hat{P}(C\mid G)$ menurut `hotel`, `customer_type`, `deposit_type` (eksploratori), dan `market_segment` (eksploratori) beserta Wilson CI (`90%`/`95%`/`99%`).
-8. **Uji Hipotesis & Analisis Sensitivitas (`/uji-hipotesis`)**: Uji independensi *Chi-Square* (tabel observasi vs harapan, *Cramér's V*, peringatan frekuensi harapan rendah, fallback *Fisher exact* / *Monte Carlo*) serta tab **Analisis Sensitivitas Duplikasi** (`119.390` vs `87.396` baris).
+8. **Analisis Probabilitas (`/probabilitas`)**: Probabilitas pembatalan empiris keseluruhan $\hat{P}(C)$ dan bersyarat $\hat{P}(C\mid G)$ menurut `hotel`, `customer_type`, `deposit_type` (eksploratori), dan `market_segment` (eksploratori) beserta Wilson CI (`90%`/`95%`/`99%`).
+9. **Uji Hipotesis & Analisis Sensitivitas (`/uji-hipotesis`)**: Uji independensi *Chi-Square* (tabel observasi vs harapan, *Cramér's V*, peringatan frekuensi harapan rendah, fallback *Fisher exact* / *Monte Carlo*) serta tab **Analisis Sensitivitas Duplikasi** (`119.390` vs `87.396` baris).
 
 ---
 
@@ -95,12 +96,12 @@ hotel-booking-cancellation-analyzer/
 │   ├── .dockerignore
 │   ├── data/                      # raw/ (read-only), processed/, reports/
 │   ├── scripts/                   # EDA & independent validation scripts
-│   └── tests/                     # 50 unit & API integration tests (termasuk ekspor Excel/PDF)
+│   └── tests/                     # 57 unit & API integration tests (ekspor Excel/PDF & upload custom dataset)
 └── frontend/
     ├── public/                    # logo.png & team/ (foto dosen dan anggota kelompok)
     └── src/
-        ├── app/                   # 8 halaman route + not-found.tsx, error.tsx, global-error.tsx + icon.png + metadata per halaman
-        ├── features/              # Modul fitur (overview, insights, risk, lead-time, dataset, probability, hypothesis, about)
+        ├── app/                   # 9 halaman route + not-found.tsx, error.tsx, global-error.tsx + icon.png + metadata per halaman
+        ├── features/              # Modul fitur (overview, insights, risk, lead-time, dataset, custom-dataset, probability, hypothesis, about)
         ├── components/            # ui/ (shadcn/ui), layout/, shared/ (termasuk export-buttons & app-logo)
         ├── lib/                   # api/client.ts, schemas/, utils/
         ├── contexts/ & providers/ # FilterProvider, UIModeProvider & QueryClientProvider
@@ -213,6 +214,8 @@ Variabel environment (`frontend/.env.example`):
 | `GET` | `/api/v1/insights` | Ringkasan temuan utama (insight) dalam bahasa sederhana dari dataset lengkap |
 | `POST` | `/api/v1/risk-calculator` | Estimasi peluang pembatalan empiris & Wilson CI 95% untuk satu profil booking |
 | `GET` | `/api/v1/export/{report}` | Unduh laporan analisis dalam format Excel (`?format=xlsx`) atau PDF (`?format=pdf`) |
+| `GET` | `/api/v1/custom-dataset/template` | Unduh template dataset baku 6 kolom (`?format=xlsx` atau `?format=csv`) yang siap dimodifikasi |
+| `POST` | `/api/v1/custom-dataset/analyze` | Validasi & analisis statistik *stateless* di memori untuk file unggahan `.xlsx` / `.csv` |
 
 Dokumentasi interaktif Swagger/OpenAPI tersedia di `http://localhost:8000/docs` saat backend berjalan.
 
