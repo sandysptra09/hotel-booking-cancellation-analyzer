@@ -11,6 +11,7 @@ import {
   LayoutDashboard,
   Lightbulb,
   Menu,
+  Upload,
   Users,
 } from "lucide-react";
 import { FilterBar } from "@/components/layout/filter-bar";
@@ -42,6 +43,7 @@ const NAV_GROUPS = [
     items: [
       { href: "/analisis-lead-time", label: "Analisis Lead Time", icon: Clock },
       { href: "/eksplorasi-dataset", label: "Eksplorasi Dataset", icon: Database },
+      { href: "/upload-dataset", label: "Analisis Data Sendiri", icon: Upload },
     ],
   },
   {
